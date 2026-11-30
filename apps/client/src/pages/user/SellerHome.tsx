@@ -45,7 +45,6 @@ import {
   Wallet2Icon,
   ChevronDown,
   BarChart3Icon,
-  Headset,
   ChevronDownCircle,
   ScrollText
 } from 'lucide-react';
@@ -102,6 +101,46 @@ const SellActionIcon = () => (
     <circle cx="10.5" cy="12.5" r="2" fill="#ecfdf5" />
     <circle cx="23.5" cy="23.5" r="5.5" fill="url(#seller-sell-badge)" stroke="#ffffff" strokeWidth="1.5" />
     <path d="M23.5 21.3v4.4M21.3 23.5h4.4" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" />
+  </svg>
+);
+
+const ListingsActionIcon = () => (
+  <svg viewBox="0 0 32 32" className="w-10 h-10" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="seller-listings-top" x1="6" y1="5" x2="26" y2="15" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#7dd3fc" />
+        <stop offset="100%" stopColor="#38bdf8" />
+      </linearGradient>
+      <linearGradient id="seller-listings-left" x1="5" y1="11" x2="16" y2="27" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#38bdf8" />
+        <stop offset="100%" stopColor="#0284c7" />
+      </linearGradient>
+      <linearGradient id="seller-listings-right" x1="16" y1="11" x2="27" y2="27" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#0ea5e9" />
+        <stop offset="100%" stopColor="#0369a1" />
+      </linearGradient>
+    </defs>
+    {/* Top face */}
+    <path
+      d="M16 4.8 26.5 10.2 16 15.6 5.5 10.2 16 4.8Z"
+      fill="url(#seller-listings-top)"
+    />
+    {/* Left face */}
+    <path
+      d="M5.5 10.2 16 15.6v11.6L6.7 22.4A2.2 2.2 0 0 1 5.5 20.4V10.2Z"
+      fill="url(#seller-listings-left)"
+    />
+    {/* Right face */}
+    <path
+      d="M26.5 10.2 16 15.6v11.6l9.3-4.8a2.2 2.2 0 0 0 1.2-2V10.2Z"
+      fill="url(#seller-listings-right)"
+    />
+    {/* Packaging tape / highlight */}
+    <path
+      d="M11.2 7.3 21.7 12.7v3.1l-3 1.5v-3.1L8.2 8.8l3-1.5Z"
+      fill="#e0f2fe"
+      fillOpacity="0.9"
+    />
   </svg>
 );
 
@@ -365,13 +404,6 @@ export default function SellerHome() {
                 </span>
               )}
             </button>
-
-            <button
-              onClick={() => navigate('/settings/support')}
-              className="relative w-11 h-11 shrink-0 rounded-2xl bg-slate-100 dark:bg-slate-700/50 backdrop-blur-sm border border-slate-200 dark:border-slate-600 flex items-center justify-center shadow-sm hover:bg-slate-200 dark:hover:bg-slate-600 transition-all active:scale-95 group"
-            >
-              <Headset className="w-5 h-5 text-slate-900 dark:text-slate-300" />
-            </button>
           </div>
         </div>
       </div>
@@ -425,9 +457,10 @@ export default function SellerHome() {
             <h3 className="text-[12px] font-semibold text-slate-600 dark:text-white capitalize tracking-widest px-1">
               Quick Actions
             </h3>
-            <div className="grid grid-cols-3 gap-1">
+            <div className="grid grid-cols-4 gap-1.5">
               {[
                 { label: 'Sell', icon: <SellActionIcon />, route: '/post-trade', color: 'bg-emerald-50 dark:bg-slate-800' },
+                { label: 'Listings', icon: <ListingsActionIcon />, route: '/inventory', color: 'bg-sky-50 dark:bg-slate-800' },
                 { label: 'Offers', icon: <OffersActionIcon />, route: '/my-trades', color: 'bg-purple-50 dark:bg-slate-800', badge: receivedOffers.filter((o: any) => o.status === 'pending').length },
                 { label: 'Wallet', icon: <WalletActionIcon />, route: '/seller-wallet', color: 'bg-amber-50 dark:bg-slate-800' },
               ].map((service) => (

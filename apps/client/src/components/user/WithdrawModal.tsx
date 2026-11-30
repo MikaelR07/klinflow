@@ -449,7 +449,7 @@ export default function WithdrawModal({
             </div>
 
             {/* Fintech Hero: Converging Green + Confetti Burst + Animated Check + Amount */}
-            <div className="text-center pt-32 pb-5 relative">
+            <div className="text-center pt-12 pb-5 relative">
               <div className="relative w-16 h-16 mx-auto mb-4 flex items-center justify-center">
                 {/* Green orbs collecting from across the screen into the badge */}
                 {COLLECTING_ORBS.map((orb, idx) => (

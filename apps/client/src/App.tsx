@@ -1,6 +1,6 @@
 import { useEffect, useState, useMemo, lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, Outlet, useNavigate } from 'react-router-dom';
-import { Home, CalendarPlus, Package, Brain, Gauge, MoreHorizontal, Plus, ShieldCheck, Handshake, CircleFadingPlus, Compass } from 'lucide-react';
+import { Home, CalendarPlus, Package, Brain, Gauge, MoreHorizontal, Plus, ShieldCheck, Handshake, CircleFadingPlus, Compass, Notebook, NotebookText } from 'lucide-react';
 
 import { useAuthStore } from '@klinflow/core/stores/authStore';
 import { useThemeStore } from '@klinflow/core/stores/themeStore';
@@ -61,7 +61,7 @@ function MobileLayout() {
   const sellerNav = [
     { path: '/', icon: Home, label: 'Home' },
     { path: '/post-trade', icon: CircleFadingPlus, label: 'Sell' },
-    { path: '/inventory', icon: Package, label: 'Listings' },
+    { path: '/my-trades', icon: Handshake, label: 'Offers' },
     { path: '/settings', icon: MoreHorizontal, label: 'More' },
   ];
 
