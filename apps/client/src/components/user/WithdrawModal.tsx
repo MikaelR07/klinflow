@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { motion } from 'framer-motion';
 import {
   ArrowLeft, ChevronDown, CheckCircle2, ShieldCheck,
-  Smartphone as PhoneIcon, Loader2, X
+  Smartphone as PhoneIcon, Loader2, X, Copy, Check
 } from 'lucide-react';
 import { useAuthStore } from '@klinflow/core/stores/authStore';
 import { walletService } from '@klinflow/core';
@@ -18,6 +19,37 @@ interface Method {
 const METHODS: Method[] = [
   { id: 'mpesa', name: 'M-Pesa', icon: PhoneIcon, description: 'Instant withdrawal' },
   { id: 'airtel', name: 'Airtel Money', icon: PhoneIcon, description: 'Airtel mobile money' },
+];
+
+const COLLECTING_ORBS = [
+  { x: -135, y: -60, size: 10, color: 'bg-emerald-400', delay: 0 },
+  { x: 140, y: -50, size: 12, color: 'bg-lime-400', delay: 0.03 },
+  { x: -120, y: 85, size: 14, color: 'bg-emerald-500', delay: 0.05 },
+  { x: 125, y: 95, size: 10, color: 'bg-teal-400', delay: 0.02 },
+  { x: -65, y: 140, size: 11, color: 'bg-emerald-400', delay: 0.06 },
+  { x: 70, y: 135, size: 13, color: 'bg-emerald-500', delay: 0.04 },
+  { x: 0, y: 165, size: 12, color: 'bg-lime-500', delay: 0.07 },
+  { x: -155, y: 20, size: 9, color: 'bg-teal-300', delay: 0.05 },
+  { x: 155, y: 25, size: 9, color: 'bg-emerald-300', delay: 0.01 },
+];
+
+const CONFETTI_PIECES = [
+  { x: -145, y: -22, rot: -35, color: 'bg-emerald-400', w: 8, h: 4, delay: 0.36 },
+  { x: -115, y: -42, rot: 45, color: 'bg-amber-400', w: 6, h: 6, delay: 0.38 },
+  { x: -85, y: -15, rot: -20, color: 'bg-sky-400', w: 9, h: 4, delay: 0.40 },
+  { x: -55, y: -48, rot: 70, color: 'bg-lime-400', w: 7, h: 4, delay: 0.35 },
+  { x: -30, y: -28, rot: -55, color: 'bg-rose-400', w: 6, h: 6, delay: 0.42 },
+  { x: 28, y: -32, rot: 30, color: 'bg-violet-400', w: 8, h: 4, delay: 0.39 },
+  { x: 58, y: -46, rot: -65, color: 'bg-emerald-500', w: 6, h: 6, delay: 0.36 },
+  { x: 90, y: -18, rot: 50, color: 'bg-amber-400', w: 9, h: 4, delay: 0.41 },
+  { x: 120, y: -40, rot: -40, color: 'bg-sky-400', w: 7, h: 4, delay: 0.37 },
+  { x: 148, y: -20, rot: 25, color: 'bg-lime-400', w: 6, h: 6, delay: 0.43 },
+  { x: -130, y: 18, rot: 60, color: 'bg-violet-400', w: 7, h: 4, delay: 0.44 },
+  { x: -95, y: 32, rot: -45, color: 'bg-emerald-300', w: 6, h: 6, delay: 0.40 },
+  { x: -65, y: 10, rot: 20, color: 'bg-amber-300', w: 8, h: 4, delay: 0.38 },
+  { x: 65, y: 14, rot: -30, color: 'bg-rose-400', w: 8, h: 4, delay: 0.39 },
+  { x: 100, y: 34, rot: 55, color: 'bg-teal-400', w: 6, h: 6, delay: 0.42 },
+  { x: 135, y: 16, rot: -50, color: 'bg-amber-400', w: 7, h: 4, delay: 0.45 },
 ];
 
 interface WithdrawModalProps {
@@ -42,6 +74,7 @@ export default function WithdrawModal({
   const [loading, setLoading] = useState(false);
   const [txRef, setTxRef] = useState('');
   const [txTimestamp, setTxTimestamp] = useState('');
+  const [copiedRef, setCopiedRef] = useState(false);
 
   useEffect(() => {
     setCashBalance(initialBalance);
@@ -103,48 +136,62 @@ export default function WithdrawModal({
   return createPortal(
     <div
       onClick={onClose}
-      className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm animate-in fade-in duration-150"
+      className="fixed inset-0 z-[110] flex items-end justify-center bg-slate-900/65 backdrop-blur-sm animate-in fade-in duration-150"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[400px] max-h-[90dvh] overflow-y-auto bg-white dark:bg-slate-900 rounded-[1.75rem] shadow-2xl border border-slate-100 dark:border-slate-800 animate-in zoom-in-95 duration-200"
+        className="w-full max-w-lg min-h-[82dvh] max-h-[92dvh] overflow-y-auto bg-white dark:bg-slate-900 rounded-t-[2rem] shadow-2xl border-t border-x border-slate-100 dark:border-slate-800 pb-[calc(env(safe-area-inset-bottom,16px)+1.25rem)] animate-in slide-in-from-bottom duration-200 flex flex-col"
       >
         {view === 'form' && (
-          <div>
-            {/* Top Balance Card matching the wallet hero gradient */}
-            <div className="bg-gradient-to-br from-[#1178ab] to-[#085078] px-5 pt-5 pb-5 text-white relative">
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close modal"
-                className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center text-white transition-colors active:scale-95"
-              >
-                <X className="w-4 h-4" />
-              </button>
+          <div className="p-5 space-y-4 flex-1 flex flex-col">
+            {/* Drag Handle & Modal Header */}
+            <div className="space-y-3">
+              <div className="w-10 h-1 rounded-full bg-slate-200 dark:bg-slate-700 mx-auto" />
+              <div className="flex items-center justify-between">
+                <h2 className="text-base font-bold text-slate-900 dark:text-white tracking-tight">
+                  Withdraw Funds
+                </h2>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close modal"
+                  className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 transition-colors active:scale-95"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
 
-              <div className="text-center">
-                <p className="text-[10px] font-bold text-white/75 uppercase tracking-widest mb-1">
-                  Available Balance
-                </p>
-                <div className="flex items-baseline justify-center gap-1">
-                  <span className="text-base font-bold text-white/90">KSh</span>
-                  <span className="text-2xl font-bold leading-none tabular-nums">
-                    {cashBalance.toLocaleString(undefined, {
-                      minimumFractionDigits: 2,
-                      maximumFractionDigits: 2,
-                    })}
-                  </span>
-                </div>
-                <div className="flex justify-center mt-2.5">
-                  <div className="inline-flex items-center gap-1.5 text-[9px] font-bold text-white uppercase tracking-widest bg-white/15 px-3 py-1 rounded-full border border-white/15">
-                    <ShieldCheck className="w-3 h-3" /> Secure Klin Wallet
+            {/* Balance Hero Card */}
+            <div className="rounded-2xl bg-gradient-to-br from-[#1178ab] via-[#0d6491] to-[#085078] p-5 text-white relative overflow-hidden shadow-lg border border-sky-400/20">
+              <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-xl pointer-events-none" />
+              <div className="absolute -bottom-10 -left-10 w-28 h-28 rounded-full bg-emerald-400/15 blur-xl pointer-events-none" />
+
+              <div className="relative z-10 flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-[10px] font-bold text-white/75 uppercase tracking-widest mb-1.5">
+                    Available Balance
+                  </p>
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-base font-bold text-white/90">KSh</span>
+                    <span className="text-3xl font-extrabold leading-none tabular-nums tracking-tight">
+                      {cashBalance.toLocaleString(undefined, {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
+                    </span>
                   </div>
+                </div>
+
+                <div className="inline-flex items-center gap-1.5 text-[10px] font-bold text-white uppercase tracking-wider bg-white/15 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/20 shrink-0">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
+                  Klin Wallet
                 </div>
               </div>
             </div>
 
             {/* Form Body */}
-            <div className="p-4 space-y-3.5">
+            <div className="space-y-4 flex-1 flex flex-col justify-between">
               {/* Withdraw To Selector */}
               <div className="space-y-1.5">
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300 px-0.5 block">
@@ -387,90 +434,200 @@ export default function WithdrawModal({
         )}
 
         {view === 'success' && (
-          <div className="p-6 text-center relative overflow-hidden">
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-24 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
-
-            <div className="relative z-10">
-              <div className="w-14 h-14 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border-4 border-emerald-100 dark:border-emerald-800/50 flex items-center justify-center mx-auto mb-3 shadow-lg shadow-emerald-500/10">
-                <CheckCircle2 className="w-7 h-7 text-emerald-600 dark:text-emerald-400" />
-              </div>
-
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/40 border border-emerald-200/60 dark:border-emerald-700/40 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-widest mb-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> Funds Dispatched
-              </div>
-
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
-                Withdrawal Initiated!
-              </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">
-                Funds are on the way to your account.
-              </p>
-
-              <div className="my-4 py-2.5 px-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 text-center">
-                <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">
-                  Amount Withdrawn
-                </span>
-                <div className="flex items-baseline justify-center gap-1 mt-1 text-slate-900 dark:text-white">
-                  <span className="text-lg font-bold text-emerald-600 dark:text-emerald-400">KSh</span>
-                  <span className="text-2xl font-extrabold tracking-tight leading-none tabular-nums">
-                    {Number(amount).toLocaleString(undefined, {
-                      minimumFractionDigits: 2,
-                      maximumFractionDigits: 2,
-                    })}
-                  </span>
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 p-4 space-y-2.5 text-left mb-5">
-                <div className="flex justify-between items-center text-xs">
-                  <span className="text-slate-500 dark:text-slate-400 font-medium">Destination</span>
-                  <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                    <span
-                      className={`w-2 h-2 rounded-full ${
-                        method.id === 'mpesa' ? 'bg-green-500' : 'bg-red-500'
-                      }`}
-                    />
-                    {method.name}
-                  </span>
-                </div>
-
-                <div className="flex justify-between items-center text-xs">
-                  <span className="text-slate-500 dark:text-slate-400 font-medium">Account / Phone</span>
-                  <span className="font-bold text-slate-900 dark:text-white tracking-wide">{details}</span>
-                </div>
-
-                <div className="flex justify-between items-center text-xs">
-                  <span className="text-slate-500 dark:text-slate-400 font-medium">Transfer Fee</span>
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400 text-[11px] px-2 py-0.5 bg-emerald-50 dark:bg-emerald-500/10 rounded-full">
-                    Free (KSh 0.00)
-                  </span>
-                </div>
-
-                <div className="flex justify-between items-center text-xs">
-                  <span className="text-slate-500 dark:text-slate-400 font-medium">Date &amp; Time</span>
-                  <span className="font-semibold text-slate-700 dark:text-slate-300 text-[11px]">
-                    {txTimestamp || 'Just now'}
-                  </span>
-                </div>
-
-                <div className="h-px bg-slate-200/60 dark:bg-slate-800 my-1" />
-
-                <div className="flex justify-between items-center text-xs">
-                  <span className="text-slate-500 dark:text-slate-400 font-medium">Reference No.</span>
-                  <span className="font-mono text-[11px] font-bold text-slate-900 dark:text-white tracking-widest uppercase">
-                    {txRef || 'KF-WD-PENDING'}
-                  </span>
-                </div>
-              </div>
-
+          <div className="p-5 flex-1 flex flex-col relative overflow-hidden">
+            {/* Drag Handle & Subtle Close */}
+            <div className="relative z-20 flex items-center justify-center mb-4">
+              <div className="w-10 h-1 rounded-full bg-slate-200 dark:bg-slate-700" />
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 rounded-xl font-bold text-sm shadow-lg shadow-emerald-600/25 active:scale-[0.98] transition-all"
+                aria-label="Close modal"
+                className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 transition-colors active:scale-95"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Fintech Hero: Converging Green + Confetti Burst + Animated Check + Amount */}
+            <div className="text-center pt-32 pb-5 relative">
+              <div className="relative w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                {/* Green orbs collecting from across the screen into the badge */}
+                {COLLECTING_ORBS.map((orb, idx) => (
+                  <motion.span
+                    key={`orb-${idx}`}
+                    initial={{ x: orb.x, y: orb.y, scale: 1.2, opacity: 0.95 }}
+                    animate={{ x: 0, y: 0, scale: 0.15, opacity: 0 }}
+                    transition={{
+                      duration: 0.48,
+                      delay: orb.delay,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    style={{ width: orb.size, height: orb.size }}
+                    className={`absolute rounded-full ${orb.color} shadow-[0_0_12px_rgba(16,185,129,0.75)] pointer-events-none`}
+                  />
+                ))}
+
+                {/* Confetti burst all over the top once green collects */}
+                {CONFETTI_PIECES.map((c, idx) => (
+                  <motion.span
+                    key={`confetti-${idx}`}
+                    initial={{ x: 0, y: 0, scale: 0, rotate: 0, opacity: 0 }}
+                    animate={{
+                      x: c.x,
+                      y: [0, c.y - 14, c.y],
+                      scale: [0, 1.15, 1],
+                      rotate: c.rot * 2.5,
+                      opacity: [0, 1, 0.9],
+                    }}
+                    transition={{
+                      duration: 0.9,
+                      delay: c.delay,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    style={{ width: c.w, height: c.h }}
+                    className={`absolute rounded-full ${c.color} pointer-events-none z-10`}
+                  />
+                ))}
+
+                {/* Expanding emerald pulse ring */}
+                <motion.span
+                  initial={{ scale: 0.4, opacity: 0 }}
+                  animate={{ scale: [0.5, 1.75], opacity: [0.65, 0] }}
+                  transition={{ duration: 0.85, delay: 0.34, ease: 'easeOut' }}
+                  className="absolute inset-0 rounded-full border-2 border-emerald-400 pointer-events-none"
+                />
+
+                {/* Halo + Solid Check Circle */}
+                <motion.div
+                  initial={{ scale: 0.35, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ type: 'spring', stiffness: 360, damping: 18, delay: 0.28 }}
+                  className="w-16 h-16 rounded-full bg-emerald-500/12 dark:bg-emerald-500/15 flex items-center justify-center relative z-10"
+                >
+                  <div className="w-11 h-11 rounded-full bg-emerald-500 flex items-center justify-center shadow-lg shadow-emerald-500/35">
+                    <svg viewBox="0 0 24 24" className="w-6 h-6 text-white" fill="none" aria-hidden="true">
+                      <motion.path
+                        d="M5 12.5l4.5 4.5L19 7.5"
+                        stroke="currentColor"
+                        strokeWidth="2.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        initial={{ pathLength: 0 }}
+                        animate={{ pathLength: 1 }}
+                        transition={{ duration: 0.35, delay: 0.42, ease: 'easeOut' }}
+                      />
+                    </svg>
+                  </div>
+                </motion.div>
+              </div>
+
+              <motion.p
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: 0.38 }}
+                className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-600 dark:text-emerald-400 mb-1.5"
+              >
+                Withdrawal Initiated
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, scale: 0.92, y: 8 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: 0.44 }}
+                className="flex items-baseline justify-center gap-1.5 text-slate-900 dark:text-white"
+              >
+                <span className="text-lg font-bold text-slate-400 dark:text-slate-500">KSh</span>
+                <span className="text-[34px] font-bold tracking-tight leading-none tabular-nums">
+                  {Number(amount).toLocaleString(undefined, {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                  })}
+                </span>
+              </motion.div>
+
+              <motion.p
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: 0.5 }}
+                className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-2.5"
+              >
+                Sent to <span className="font-semibold text-slate-800 dark:text-slate-200">{method.name}</span> ({details})
+              </motion.p>
+
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.3, delay: 0.55 }}
+                className="text-[11px] text-slate-400 dark:text-slate-500 font-medium mt-1"
+              >
+                {txTimestamp || 'Just now'}
+              </motion.p>
+            </div>
+
+            {/* Clean 3-Row Receipt Card (High-signal only, no redundant fields) */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: 0.58 }}
+              className="rounded-2xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60 px-4 divide-y divide-slate-200/60 dark:divide-slate-700/50 text-xs"
+            >
+              <div className="py-3.5 flex justify-between items-center">
+                <span className="text-slate-500 dark:text-slate-400 font-medium">Status</span>
+                <span className="inline-flex items-center gap-1.5 font-bold text-emerald-600 dark:text-emerald-400">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  Dispatched
+                </span>
+              </div>
+
+              <div className="py-3.5 flex justify-between items-center">
+                <span className="text-slate-500 dark:text-slate-400 font-medium">New Balance</span>
+                <span className="font-bold text-slate-900 dark:text-white tabular-nums">
+                  KSh{' '}
+                  {cashBalance.toLocaleString(undefined, {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                  })}
+                </span>
+              </div>
+
+              <div className="py-3.5 flex justify-between items-center">
+                <span className="text-slate-500 dark:text-slate-400 font-medium">Reference</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const refText = txRef || 'KF-WD-PENDING';
+                    navigator.clipboard?.writeText(refText);
+                    setCopiedRef(true);
+                    toast.success('Reference copied');
+                    setTimeout(() => setCopiedRef(false), 1800);
+                  }}
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-slate-800 dark:text-slate-100 hover:text-emerald-600 dark:hover:text-emerald-400 tracking-wider uppercase active:scale-95 transition-all"
+                >
+                  {txRef || 'KF-WD-PENDING'}
+                  {copiedRef ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5 text-slate-400" />
+                  )}
+                </button>
+              </div>
+            </motion.div>
+
+            {/* Pinned Primary Action */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.64 }}
+              className="mt-auto pt-5"
+            >
+              <button
+                type="button"
+                onClick={onClose}
+                className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 py-3.5 rounded-2xl font-bold text-sm shadow-sm active:scale-[0.98] transition-all"
               >
                 Done
               </button>
-            </div>
+            </motion.div>
           </div>
         )}
       </div>
