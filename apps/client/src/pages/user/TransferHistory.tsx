@@ -37,7 +37,7 @@ export default function TransferHistory() {
   };
 
   return (
-    <div className="bg-slate-50 dark:bg-slate-950 transition-colors pb-12">
+    <div className="bg-white dark:bg-slate-950 transition-colors pb-12">
       {/* ── FIXED TOP NAV ── */}
       <div className="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-4 pt-[calc(env(safe-area-inset-top,1rem)+1rem)] pb-2 shadow-2xs">
         <div className="max-w-lg mx-auto flex items-center justify-between gap-3">

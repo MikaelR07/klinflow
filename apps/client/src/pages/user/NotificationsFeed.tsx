@@ -170,7 +170,7 @@ export default function NotificationsFeed() {
   ];
 
   return (
-    <div className="pb-4 bg-slate-50 dark:bg-slate-950 min-h-screen">
+    <div className="pb-4 bg-white dark:bg-slate-950 min-h-screen">
       {/* ── FIXED HEADER ── */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 max-w-lg mx-auto pt-[calc(env(safe-area-inset-top,1rem)+1rem)]">
         {/* Top row */}

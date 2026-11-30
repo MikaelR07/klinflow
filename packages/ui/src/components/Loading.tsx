@@ -8,13 +8,119 @@ interface LoadingScreenProps {
 }
 
 export const LoadingScreen = ({
-  message = "Loading",
+  message = "Getting things ready",
   backgroundImage,
   tagline,
 }: LoadingScreenProps) => {
   const isAgentApp = typeof document !== 'undefined' && document.title.toLowerCase().includes('agent');
-  const resolvedBg = backgroundImage ?? (isAgentApp ? '/welcome/login.webp' : '/welcome/loading.webp');
+  const resolvedBg = backgroundImage;
   const resolvedTagline = tagline ?? (isAgentApp ? 'Source · Collect · Deliver' : 'Connect · Collect · Earn');
+
+  const animDelay = React.useMemo(() => {
+    if (typeof window === 'undefined') return '0s';
+    const t0 = (window as any).__KLINFLOW_LOADER_T0__;
+    if (!t0) return '0s';
+    const elapsed = (performance.now() - t0) % 1800;
+    return `${-(elapsed / 1000).toFixed(3)}s`;
+  }, []);
+
+  if (!resolvedBg) {
+    return (
+      <div className="fixed inset-0 z-[9999] overflow-hidden bg-slate-50 dark:bg-[#020617] transition-opacity duration-300">
+        {/* Ambient Blurry Orbs */}
+        <div
+          className="absolute -top-[12%] -left-[12%] w-[340px] h-[340px] rounded-full pointer-events-none blur-[60px] opacity-65 dark:opacity-100"
+          style={{ background: 'radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, transparent 70%)' }}
+        />
+        <div
+          className="absolute -bottom-[12%] -right-[12%] w-[360px] h-[360px] rounded-full pointer-events-none blur-[70px] opacity-65 dark:opacity-100"
+          style={{ background: 'radial-gradient(circle, rgba(20, 184, 166, 0.16) 0%, transparent 70%)' }}
+        />
+
+        {/* Frosted Blur Layer */}
+        <div className="absolute inset-0 backdrop-blur-3xl bg-slate-50/65 dark:bg-[#020617]/55 pointer-events-none" />
+
+        {/* Centered Spinner + Text */}
+        <div className="fixed inset-0 z-20 flex flex-col items-center justify-center px-6 text-center">
+          <div
+            className="relative w-16 h-16 flex items-center justify-center mb-6"
+            style={{
+              animation: 'converge-rotate 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite',
+              animationDelay: animDelay,
+            }}
+            aria-label="Loading"
+          >
+            <div
+              className="absolute w-4 h-4 rounded-full bg-emerald-600 dark:bg-white shadow-[0_0_14px_rgba(16,185,129,0.45)] dark:shadow-[0_0_16px_rgba(52,211,153,0.75)]"
+              style={{
+                animation: 'dot-top 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite',
+                animationDelay: animDelay,
+              }}
+            />
+            <div
+              className="absolute w-4 h-4 rounded-full bg-emerald-500 dark:bg-emerald-400 shadow-[0_0_14px_rgba(16,185,129,0.45)] dark:shadow-[0_0_16px_rgba(52,211,153,0.75)]"
+              style={{
+                animation: 'dot-right 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite',
+                animationDelay: animDelay,
+              }}
+            />
+            <div
+              className="absolute w-4 h-4 rounded-full bg-teal-500 dark:bg-emerald-300 shadow-[0_0_14px_rgba(16,185,129,0.45)] dark:shadow-[0_0_16px_rgba(52,211,153,0.75)]"
+              style={{
+                animation: 'dot-bottom 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite',
+                animationDelay: animDelay,
+              }}
+            />
+            <div
+              className="absolute w-4 h-4 rounded-full bg-emerald-400 dark:bg-emerald-500 shadow-[0_0_14px_rgba(16,185,129,0.45)] dark:shadow-[0_0_16px_rgba(52,211,153,0.75)]"
+              style={{
+                animation: 'dot-left 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite',
+                animationDelay: animDelay,
+              }}
+            />
+            <style>{`
+              @keyframes converge-rotate {
+                0%, 10% { transform: rotate(0deg); }
+                50% { transform: rotate(90deg); }
+                90%, 100% { transform: rotate(180deg); }
+              }
+              @keyframes dot-top {
+                0%, 12%, 88%, 100% { transform: translate(0, 0) scale(1.15); }
+                45%, 55% { transform: translate(0, -20px) scale(0.85); }
+              }
+              @keyframes dot-right {
+                0%, 12%, 88%, 100% { transform: translate(0, 0) scale(1.15); }
+                45%, 55% { transform: translate(20px, 0) scale(0.85); }
+              }
+              @keyframes dot-bottom {
+                0%, 12%, 88%, 100% { transform: translate(0, 0) scale(1.15); }
+                45%, 55% { transform: translate(0, 20px) scale(0.85); }
+              }
+              @keyframes dot-left {
+                0%, 12%, 88%, 100% { transform: translate(0, 0) scale(1.15); }
+                45%, 55% { transform: translate(-20px, 0) scale(0.85); }
+              }
+            `}</style>
+          </div>
+
+          <p className="text-xs font-bold text-slate-900 dark:text-white/90 uppercase tracking-[0.22em] mb-1.5">
+            {message}
+          </p>
+          <p className="text-[13px] font-medium text-slate-500 dark:text-slate-400/90 tracking-wide">
+            {resolvedTagline}
+          </p>
+        </div>
+
+        {/* Minimal Brand Footer */}
+        <p
+          className="fixed left-0 right-0 z-20 text-center text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-400 dark:text-slate-500/75"
+          style={{ bottom: 'calc(env(safe-area-inset-bottom, 16px) + 28px)' }}
+        >
+          Klinflow
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="fixed inset-0 z-[9999] overflow-hidden bg-emerald-950 transition-opacity duration-300">

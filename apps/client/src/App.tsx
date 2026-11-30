@@ -61,14 +61,14 @@ function MobileLayout() {
   const sellerNav = [
     { path: '/', icon: Home, label: 'Home' },
     { path: '/post-trade', icon: CircleFadingPlus, label: 'Sell' },
-    { path: '/my-trades', icon: Handshake, label: 'Orders' },
+    { path: '/inventory', icon: Package, label: 'Listings' },
     { path: '/settings', icon: MoreHorizontal, label: 'More' },
   ];
 
   return (
-    <div className="flex flex-col min-h-[100dvh] max-w-lg mx-auto bg-slate-50 dark:bg-slate-800">
+    <div className="flex flex-col min-h-[100dvh] max-w-lg mx-auto bg-white dark:bg-slate-800">
       <div className="flex-1 pt-[calc(env(safe-area-inset-top,1.5rem)+1.5rem)] pb-[calc(env(safe-area-inset-bottom,0px)+6rem)] px-1">
-        <Suspense fallback={<LoadingScreen message="Loading..." />}>
+        <Suspense fallback={<LoadingScreen message="Getting things ready" />}>
           <Outlet />
         </Suspense>
       </div>
@@ -157,13 +157,27 @@ export default function App() {
     };
   }, [isAuthenticated, userId, role, checkAppRole]);
 
+  // Dismiss HTML splash screen only after auth/app initialization finishes
+  useEffect(() => {
+    if (!isInitializing) {
+      requestAnimationFrame(() => {
+        const loader = document.getElementById('initial-loader');
+        if (loader) {
+          loader.style.opacity = '0';
+          loader.style.pointerEvents = 'none';
+          setTimeout(() => loader.remove(), 350);
+        }
+      });
+    }
+  }, [isInitializing]);
+
   return (
-    <div className="min-h-dvh bg-slate-50 dark:bg-slate-800 transition-colors duration-200">
-      {isInitializing && <LoadingScreen message="Securing Session..." />}
+    <div className="min-h-dvh bg-white dark:bg-slate-800 transition-colors duration-200">
+      {isInitializing && <LoadingScreen message="Getting things ready" />}
       <OfflineBanner />
 
 
-      <Suspense fallback={<LoadingScreen message="Loading..." />}>
+      <Suspense fallback={<LoadingScreen message="Getting things ready" />}>
         <Routes>
           <Route path="/welcome" element={isAuthenticated ? <Navigate to="/" replace /> : <Welcome />} />
           <Route path="/role-selection" element={isAuthenticated ? <Navigate to="/" replace /> : <RoleSelection />} />

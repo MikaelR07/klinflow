@@ -20,17 +20,13 @@ ReactDOM.createRoot(rootElement).render(
   </React.StrictMode>
 );
 
-// Remove the HTML splash screen only AFTER React has painted.
-// Double rAF ensures the browser has committed at least one frame
-// with the React LoadingScreen visible before we remove the HTML one.
-requestAnimationFrame(() => {
-  requestAnimationFrame(() => {
-    const loader = document.getElementById("initial-loader");
-    if (loader) {
-      loader.style.opacity = '0';
-      loader.style.pointerEvents = 'none';
-      setTimeout(() => loader.remove(), 350);
-    }
-  });
-});
+// Safety fallback: #initial-loader is normally dismissed by App.tsx once initialization completes.
+setTimeout(() => {
+  const loader = document.getElementById("initial-loader");
+  if (loader) {
+    loader.style.opacity = '0';
+    loader.style.pointerEvents = 'none';
+    setTimeout(() => loader.remove(), 350);
+  }
+}, 8000);
 

@@ -249,7 +249,7 @@ export default function PublicCircularResume() {
   if (loading) return <LoadingScreen message="Verifying Identity..." />;
   
   if (!profile || !stats) return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-800 p-4 font-sans">
+    <div className="min-h-screen flex items-center justify-center bg-white dark:bg-slate-800 p-4 font-sans">
       <div className="text-center space-y-4">
         <ShieldCheck className="w-12 h-12 text-slate-300 mx-auto" />
         <h2 className="text-lg font-bold text-slate-900 dark:text-white">Profile Not Found</h2>
@@ -260,7 +260,7 @@ export default function PublicCircularResume() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-800 font-sans transition-colors relative pb-20">
+    <div className="min-h-screen bg-white dark:bg-slate-800 font-sans transition-colors relative pb-20">
       
       {/* ── FIXED TOP NAV ── */}
       <div className="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-slate-800/90 backdrop-blur-xl border-b border-slate-200 dark:border-slate-600 transition-all hide-on-print">
@@ -332,7 +332,7 @@ export default function PublicCircularResume() {
               </div>
             </div>
 
-            <div className="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 border border-slate-100 dark:border-slate-800 flex items-center gap-4">
+            <div className="bg-white dark:bg-slate-800/50 rounded-xl p-4 border border-slate-100 dark:border-slate-800 flex items-center gap-4">
               <div className="flex flex-col md:items-end justify-center flex-1">
                 <p className="text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1 md:text-right">Klinflow Trust Score</p>
                 <div className="flex items-baseline gap-1 md:justify-end">
@@ -493,7 +493,7 @@ export default function PublicCircularResume() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between px-5 py-3 bg-slate-50 dark:bg-slate-800/50 border-y border-slate-100 dark:border-slate-800">
+              <div className="flex items-center justify-between px-5 py-3 bg-white dark:bg-slate-800/50 border-y border-slate-100 dark:border-slate-800">
                 <h4 className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Latest Work History</h4>
                 <span className="text-[9px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-md">Ledger</span>
               </div>

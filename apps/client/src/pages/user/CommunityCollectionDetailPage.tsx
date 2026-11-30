@@ -54,7 +54,7 @@ export default function CommunityCollectionDetailPage() {
 
   if (!collection) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-slate-50 dark:bg-slate-950 text-center p-6">
+      <div className="flex flex-col items-center justify-center min-h-screen bg-white dark:bg-slate-950 text-center p-6">
         <AlertCircle className="w-12 h-12 text-slate-400 mb-3" />
         <h2 className="text-base font-bold text-slate-900 dark:text-white">
           Collection Not Found
@@ -115,7 +115,7 @@ export default function CommunityCollectionDetailPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="flex flex-col min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       {/* ── SOLID WHITE FIXED TOP NAV ── */}
       <header className="fixed top-0 left-0 right-0 z-50 max-w-lg mx-auto bg-slate-50 dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 shadow-xs">
         <div className="pt-[calc(env(safe-area-inset-top,1rem)+1rem)] pb-3 px-4 flex items-center justify-between">

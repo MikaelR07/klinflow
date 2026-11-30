@@ -55,7 +55,7 @@ export default function RequestVerificationPage() {
 
   if (isAlreadyVerified) {
     return (
-      <div className="flex flex-col bg-slate-50 dark:bg-slate-800  font-sans overflow-hidden">
+      <div className="flex flex-col bg-white dark:bg-slate-800  font-sans overflow-hidden">
         <div className="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800">
           <div className="max-w-xl mx-auto pt-[calc(env(safe-area-inset-top,1rem)+1.5rem)] pb-3 px-4 flex items-center gap-3">
             <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
@@ -133,7 +133,7 @@ export default function RequestVerificationPage() {
 
   if (submitted) {
     return (
-      <div className="flex flex-col bg-slate-50 dark:bg-slate-800 min-h-screen font-sans">
+      <div className="flex flex-col bg-white dark:bg-slate-800 min-h-screen font-sans">
         <div className="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800">
           <div className="max-w-xl mx-auto pt-[calc(env(safe-area-inset-top,1rem)+1.5rem)] pb-3 px-4 flex items-center gap-3">
             <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
@@ -159,7 +159,7 @@ export default function RequestVerificationPage() {
   }
 
   return (
-    <div className="flex flex-col bg-slate-50 dark:bg-slate-800 font-sans">
+    <div className="flex flex-col bg-white dark:bg-slate-800 font-sans">
       {/* Top Nav */}
       <div className="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-xl mx-auto pt-[calc(env(safe-area-inset-top,1rem)+1.5rem)] pb-3 px-4 flex items-center gap-3">
@@ -202,7 +202,7 @@ export default function RequestVerificationPage() {
                 { icon: AlertCircle, label: 'Brief description of your activity', required: false },
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-slate-50 dark:bg-slate-800 rounded-lg flex items-center justify-center">
+                  <div className="w-8 h-8 bg-white dark:bg-slate-800 rounded-lg flex items-center justify-center">
                     <item.icon className="w-4 h-4 text-slate-500" />
                   </div>
                   <span className="text-sm text-slate-700 dark:text-slate-300 font-medium">{item.label}</span>
@@ -223,7 +223,7 @@ export default function RequestVerificationPage() {
                 value={idNumber}
                 onChange={e => setIdNumber(e.target.value)}
                 placeholder="e.g., 12345678"
-                className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all"
+                className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all"
               />
             </div>
 
@@ -234,7 +234,7 @@ export default function RequestVerificationPage() {
                 value={businessName}
                 onChange={e => setBusinessName(e.target.value)}
                 placeholder="e.g., Green Recyclers Ltd"
-                className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all"
+                className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all"
               />
             </div>
 
@@ -245,7 +245,7 @@ export default function RequestVerificationPage() {
                 onChange={e => setReason(e.target.value)}
                 placeholder="e.g., I want buyers to trust my profile..."
                 rows={3}
-                className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all resize-none"
+                className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all resize-none"
               />
             </div>
           </div>

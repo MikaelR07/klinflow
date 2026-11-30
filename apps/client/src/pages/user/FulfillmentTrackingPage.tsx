@@ -76,7 +76,7 @@ export default function FulfillmentTrackingPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-800">
+      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-slate-800">
         <div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -84,7 +84,7 @@ export default function FulfillmentTrackingPage() {
 
   if (!order) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-800 p-4 text-center">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-white dark:bg-slate-800 p-4 text-center">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Order Not Found</h2>
         <button onClick={() => navigate(-1)} className="px-6 py-3 bg-emerald-500 text-white rounded-xl font-bold">Go Back</button>
       </div>
@@ -95,7 +95,7 @@ export default function FulfillmentTrackingPage() {
   const isCompleted = ['completed', 'pickup_completed', 'in_transit', 'delivered'].includes(order.status);
 
   return (
-    <div className=" max-w-lg mx-auto bg-slate-50 dark:bg-slate-800 pb-10 px-1.5 transition-colors">
+    <div className=" max-w-lg mx-auto bg-white dark:bg-slate-800 pb-10 px-1.5 transition-colors">
       {/* HEADER */}
       <div className="sticky top-0 z-30 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-900 p-4 flex items-center gap-3">
         <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-xl active:bg-slate-100 dark:active:bg-slate-800 transition-colors">
@@ -155,7 +155,7 @@ export default function FulfillmentTrackingPage() {
             </h3>
             <span className={`px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-widest ${isCompleted ? 'text-emerald-600 bg-emerald-50 dark:bg-emerald-500/10' :
               currentStepIndex >= 0 ? 'text-blue-600 bg-blue-50 dark:bg-blue-500/10' :
-                'text-slate-400 bg-slate-50 dark:bg-slate-800'
+                'text-slate-400 bg-white dark:bg-slate-800'
               }`}>
               {STATUS_STEPS[currentStepIndex]?.label || 'Completed'}
             </span>
@@ -231,7 +231,7 @@ export default function FulfillmentTrackingPage() {
           </div>
 
           <div className="flex items-start gap-3 pb-4 border-b border-slate-100 dark:border-slate-800/60">
-            <div className="w-10 h-10 rounded-full bg-slate-50 dark:bg-slate-800/50 flex items-center justify-center shrink-0 border border-slate-100 dark:border-slate-700">
+            <div className="w-10 h-10 rounded-full bg-white dark:bg-slate-800/50 flex items-center justify-center shrink-0 border border-slate-100 dark:border-slate-700">
               <MapPin className="w-4 h-4 text-emerald-500" />
             </div>
             <div>
@@ -242,7 +242,7 @@ export default function FulfillmentTrackingPage() {
 
           {order.scheduled_date && (
             <div className="flex items-start gap-3 pb-4 border-b border-slate-100 dark:border-slate-800/60">
-              <div className="w-10 h-10 rounded-full bg-slate-50 dark:bg-slate-800/50 flex items-center justify-center shrink-0 border border-slate-100 dark:border-slate-700">
+              <div className="w-10 h-10 rounded-full bg-white dark:bg-slate-800/50 flex items-center justify-center shrink-0 border border-slate-100 dark:border-slate-700">
                 <Clock className="w-4 h-4 text-emerald-500" />
               </div>
               <div>

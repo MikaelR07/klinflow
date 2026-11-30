@@ -308,7 +308,7 @@ export default function RFQDetailsPage() {
 
   if (loading) {
     return (
-      <div className="flex flex-col min-h-screen items-center justify-center bg-slate-50 dark:bg-slate-800">
+      <div className="flex flex-col min-h-screen items-center justify-center bg-white dark:bg-slate-800">
         <div className="w-8 h-8 rounded-full border-4 border-emerald-500 border-t-transparent animate-spin" />
       </div>
     );
@@ -316,7 +316,7 @@ export default function RFQDetailsPage() {
 
   if (!rfq) {
     return (
-      <div className="flex flex-col min-h-screen items-center justify-center bg-slate-50 dark:bg-slate-800 p-4 text-center">
+      <div className="flex flex-col min-h-screen items-center justify-center bg-white dark:bg-slate-800 p-4 text-center">
         <h2 className="text-lg font-bold text-slate-900 dark:text-white">
           RFQ Not Found
         </h2>
@@ -331,13 +331,13 @@ export default function RFQDetailsPage() {
   }
 
   return (
-    <div className="flex flex-col max-w-lg mx-auto bg-slate-50 dark:bg-slate-800 pb-8 transition-colors">
+    <div className="flex flex-col max-w-lg mx-auto bg-white dark:bg-slate-800 pb-8 transition-colors">
       {/* ── FIXED TOP NAV ── */}
       <div className="fixed top-0 left-0 right-0 z-50 max-w-lg mx-auto bg-white/90 dark:bg-slate-800/90 border-b border-slate-200 dark:border-slate-900">
         <div className="pt-[calc(env(safe-area-inset-top,1rem)+0.75rem)] pb-3.5 px-4 flex items-center gap-3.5">
           <button
             onClick={() => navigate(-1)}
-            className="w-10 h-10 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center shadow-sm active:scale-95 transition-all group shrink-0"
+            className="w-10 h-10 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center shadow-sm active:scale-95 transition-all group shrink-0"
           >
             <ArrowLeft className="w-5 h-5 text-slate-500 group-hover:text-primary transition-colors" />
           </button>
@@ -560,7 +560,7 @@ export default function RFQDetailsPage() {
                     value={bidPrice}
                     onChange={(e) => setBidPrice(e.target.value)}
                     placeholder="e.g. 28"
-                    className="w-full pl-4 pr-16 py-3 text-sm font-bold rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
+                    className="w-full pl-4 pr-16 py-3 text-sm font-bold rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                     required
                   />
                   <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 uppercase">
@@ -579,7 +579,7 @@ export default function RFQDetailsPage() {
                     value={availableQty}
                     onChange={(e) => setAvailableQty(e.target.value)}
                     placeholder="e.g. 500"
-                    className="w-full pl-4 pr-12 py-3 text-sm font-bold rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
+                    className="w-full pl-4 pr-12 py-3 text-sm font-bold rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                     required
                   />
                   <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 uppercase">
@@ -597,7 +597,7 @@ export default function RFQDetailsPage() {
                     type="date"
                     value={shippingDate}
                     onChange={(e) => setShippingDate(e.target.value)}
-                    className="w-full px-4 py-3 text-[13px] font-bold rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
+                    className="w-full px-4 py-3 text-[13px] font-bold rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                     required
                   />
                 </div>
@@ -609,7 +609,7 @@ export default function RFQDetailsPage() {
                     type="time"
                     value={shippingTime}
                     onChange={(e) => setShippingTime(e.target.value)}
-                    className="w-full px-4 py-3 text-[13px] font-bold rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
+                    className="w-full px-4 py-3 text-[13px] font-bold rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                     required
                   />
                 </div>
@@ -623,7 +623,7 @@ export default function RFQDetailsPage() {
                   value={sellerNotes}
                   onChange={(e) => setSellerNotes(e.target.value)}
                   placeholder="Any special instructions, material conditions, or details..."
-                  className="w-full px-4 py-3 text-sm font-medium rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all min-h-[100px] resize-none"
+                  className="w-full px-4 py-3 text-sm font-medium rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all min-h-[100px] resize-none"
                 />
               </div>
 
@@ -638,7 +638,7 @@ export default function RFQDetailsPage() {
                 </div>
                 <div className="grid grid-cols-4 gap-2.5">
                   {proofImages.length < 4 && (
-                    <label className="aspect-square rounded-xl bg-slate-50 dark:bg-slate-800 border-2 border-dashed border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center cursor-pointer hover:border-emerald-500/50 transition-colors">
+                    <label className="aspect-square rounded-xl bg-white dark:bg-slate-800 border-2 border-dashed border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center cursor-pointer hover:border-emerald-500/50 transition-colors">
                       <Camera className="w-5 h-5 text-slate-400" />
                       <span className="text-[8px] font-bold text-slate-400 uppercase mt-1">
                         Upload

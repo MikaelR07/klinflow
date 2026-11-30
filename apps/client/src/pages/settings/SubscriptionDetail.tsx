@@ -21,7 +21,7 @@ export default function SubscriptionDetail() {
 
   if (!tier) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-800">
+      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-slate-800">
         <p className="font-semibold text-slate-400 capitalize tracking-widest">Plan not found</p>
       </div>
     );
@@ -82,7 +82,7 @@ export default function SubscriptionDetail() {
   const details = (expandedDetails as any)[tierId || 'lite'] || expandedDetails.lite;
 
   return (
-    <div className="bg-slate-50 dark:bg-slate-800 pb-32 px-2">
+    <div className="bg-white dark:bg-slate-800 pb-32 px-2">
       {/* Header */}
       <div className="p-6 flex items-center gap-4">
         <button onClick={() => navigate(-1)} className="p-2 bg-white dark:bg-slate-800 shadow-sm rounded-xl border border-slate-100 dark:border-slate-800 active:scale-95 transition-all">

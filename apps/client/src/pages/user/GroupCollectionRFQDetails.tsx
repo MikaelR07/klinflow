@@ -235,7 +235,7 @@ export default function GroupCollectionRFQDetails() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-[#F8F9FF] dark:bg-slate-800">
+      <div className="flex items-center justify-center min-h-screen bg-white dark:bg-slate-800">
         <div className="w-8 h-8 border-3 border-blue-200 border-t-blue-600 rounded-full animate-spin" />
       </div>
     );
@@ -243,7 +243,7 @@ export default function GroupCollectionRFQDetails() {
 
   if (!rfq) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-[#F8F9FF] dark:bg-slate-800 px-6 text-center">
+      <div className="flex flex-col items-center justify-center min-h-screen bg-white dark:bg-slate-800 px-6 text-center">
         <AlertTriangle className="w-12 h-12 text-slate-300 mb-4" />
         <p className="text-sm font-bold text-slate-500">Contract not found</p>
         <button onClick={() => navigate(-1)} className="mt-4 text-xs font-bold text-blue-600 uppercase tracking-widest">Go Back</button>

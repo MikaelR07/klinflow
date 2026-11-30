@@ -56,7 +56,7 @@ export default function SupportPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0a0c10] text-slate-900 dark:text-white selection:bg-emerald-500/30">
+    <div className="min-h-screen bg-white dark:bg-[#0a0c10] text-slate-900 dark:text-white selection:bg-emerald-500/30">
       
       {/* ── PREMIUM FIXED HEADER ── */}
       <div className="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-[#0a0c10]/80 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-800/50 pt-[calc(env(safe-area-inset-top,0px))]">

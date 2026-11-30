@@ -37,12 +37,12 @@ function ShareResumeModal({ isOpen, onClose, profile, stats, trustScore, level }
         <div className="p-6">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">Share Verification</h3>
-            <button onClick={onClose} className="p-2 -mr-2 bg-slate-50 dark:bg-slate-800 rounded-full text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">
+            <button onClick={onClose} className="p-2 -mr-2 bg-white dark:bg-slate-800 rounded-full text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-6 flex flex-col items-center text-center border border-slate-100 dark:border-slate-800 mb-6 relative overflow-hidden">
+          <div className="bg-white dark:bg-slate-800/50 rounded-2xl p-6 flex flex-col items-center text-center border border-slate-100 dark:border-slate-800 mb-6 relative overflow-hidden">
             {/* Scannable QR Code */}
             <div className="w-36 h-36 bg-white rounded-xl border border-slate-200 dark:border-slate-700 p-2.5 flex items-center justify-center mb-4">
               <img
@@ -83,7 +83,7 @@ function ShareResumeModal({ isOpen, onClose, profile, stats, trustScore, level }
                 onClose();
                 setTimeout(() => window.print(), 300);
               }}
-              className="w-full py-3.5 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+              className="w-full py-3.5 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-colors">
               <Download className="w-4 h-4" /> Download PDF Certificate
             </button>
           </div>
@@ -193,7 +193,7 @@ function OverviewTab({ profile, stats, level, trustScore, badges, timeOnPlatform
                 const isAchieved = i <= progression.currentTierIdx;
                 const isCurrent = i === progression.currentTierIdx;
                 return (
-                  <div key={tier.name} className={`flex items-center gap-3 p-2.5 rounded-xl transition-all ${isCurrent ? 'bg-emerald-700 dark:bg-white/10' : isAchieved ? 'bg-slate-50 dark:bg-slate-800/50' : 'opacity-40'}`}>
+                  <div key={tier.name} className={`flex items-center gap-3 p-2.5 rounded-xl transition-all ${isCurrent ? 'bg-emerald-700 dark:bg-white/10' : isAchieved ? 'bg-white dark:bg-slate-800/50' : 'opacity-40'}`}>
                     <span className="text-base">{tier.icon}</span>
                     <div className="flex-1">
                       <p className={`text-[12px] font-bold ${isCurrent ? 'text-white dark:text-white' : 'text-slate-700 dark:text-slate-300'}`}>{tier.name}</p>
@@ -322,7 +322,7 @@ function ActivityTab({ bookings, stats }: any) {
           </div>
 
           {/* Divider with Work History label */}
-          <div className="flex items-center justify-between px-5 py-3 bg-slate-50 dark:bg-slate-800/50 border-y border-slate-100 dark:border-slate-800">
+          <div className="flex items-center justify-between px-5 py-3 bg-white dark:bg-slate-800/50 border-y border-slate-100 dark:border-slate-800">
             <h4 className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Latest Work History</h4>
             <span className="text-[9px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-md">Ledger</span>
           </div>
@@ -661,7 +661,7 @@ export default function CircularResume() {
 
 
   return (
-    <div className="flex flex-col bg-slate-50 dark:bg-slate-800 min-h-screen transition-colors font-sans">
+    <div className="flex flex-col bg-white dark:bg-slate-800 min-h-screen transition-colors font-sans">
       
       {/* ── FIXED TOP NAV ── */}
       <div className="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-slate-800/90 backdrop-blur-xl border-b border-slate-200 dark:border-slate-600 transition-all">
@@ -757,7 +757,7 @@ export default function CircularResume() {
               </div>
             </div>
 
-            <div className="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 border border-slate-100 dark:border-slate-800 flex items-center gap-4">
+            <div className="bg-white dark:bg-slate-800/50 rounded-xl p-4 border border-slate-100 dark:border-slate-800 flex items-center gap-4">
               <div className="flex flex-col md:items-end justify-center flex-1">
                 <p className="text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1 md:text-right">Klinflow Trust Score</p>
                 <div className="flex items-baseline gap-1 md:justify-end">
