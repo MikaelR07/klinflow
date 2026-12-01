@@ -86,19 +86,19 @@ const SellActionIcon = () => (
   <svg viewBox="0 0 32 32" className="w-10 h-10" fill="none" aria-hidden="true">
     <defs>
       <linearGradient id="seller-sell-bg" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#34d399" />
-        <stop offset="100%" stopColor="#059669" />
+        <stop offset="0%" stopColor="#18181b" />
+        <stop offset="100%" stopColor="#475569" />
       </linearGradient>
       <linearGradient id="seller-sell-badge" x1="18" y1="18" x2="29" y2="29" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#bef264" />
-        <stop offset="100%" stopColor="#65a30d" />
+        <stop offset="0%" stopColor="#27272a" />
+        <stop offset="100%" stopColor="#475569" />
       </linearGradient>
     </defs>
     <path
       d="M5 10.5C5 8.567 6.567 7 8.5 7H16.2c.93 0 1.82.37 2.475 1.025l6.3 6.3a3.5 3.5 0 0 1 0 4.95l-5.7 5.7a3.5 3.5 0 0 1-4.95 0l-6.3-6.3A3.5 3.5 0 0 1 5 16.2V10.5Z"
       fill="url(#seller-sell-bg)"
     />
-    <circle cx="10.5" cy="12.5" r="2" fill="#ecfdf5" />
+    <circle cx="10.5" cy="12.5" r="2" fill="#ffffff" />
     <circle cx="23.5" cy="23.5" r="5.5" fill="url(#seller-sell-badge)" stroke="#ffffff" strokeWidth="1.5" />
     <path d="M23.5 21.3v4.4M21.3 23.5h4.4" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" />
   </svg>
@@ -108,16 +108,16 @@ const ListingsActionIcon = () => (
   <svg viewBox="0 0 32 32" className="w-10 h-10" fill="none" aria-hidden="true">
     <defs>
       <linearGradient id="seller-listings-top" x1="6" y1="5" x2="26" y2="15" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#7dd3fc" />
-        <stop offset="100%" stopColor="#38bdf8" />
+        <stop offset="0%" stopColor="#3f3f46" />
+        <stop offset="100%" stopColor="#475569" />
       </linearGradient>
       <linearGradient id="seller-listings-left" x1="5" y1="11" x2="16" y2="27" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#38bdf8" />
-        <stop offset="100%" stopColor="#0284c7" />
+        <stop offset="0%" stopColor="#27272a" />
+        <stop offset="100%" stopColor="#475569" />
       </linearGradient>
       <linearGradient id="seller-listings-right" x1="16" y1="11" x2="27" y2="27" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#0ea5e9" />
-        <stop offset="100%" stopColor="#0369a1" />
+        <stop offset="0%" stopColor="#18181b" />
+        <stop offset="100%" stopColor="#475569" />
       </linearGradient>
     </defs>
     {/* Top face */}
@@ -138,7 +138,7 @@ const ListingsActionIcon = () => (
     {/* Packaging tape / highlight */}
     <path
       d="M11.2 7.3 21.7 12.7v3.1l-3 1.5v-3.1L8.2 8.8l3-1.5Z"
-      fill="#e0f2fe"
+      fill="#ffffff"
       fillOpacity="0.9"
     />
   </svg>
@@ -148,16 +148,16 @@ const OffersActionIcon = () => (
   <svg viewBox="0 0 32 32" className="w-10 h-10" fill="none" aria-hidden="true">
     <defs>
       <linearGradient id="seller-offers-back" x1="6" y1="4" x2="22" y2="24" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#ddd6fe" />
-        <stop offset="100%" stopColor="#c4b5fd" />
+        <stop offset="0%" stopColor="#3f3f46" />
+        <stop offset="100%" stopColor="#475569" />
       </linearGradient>
       <linearGradient id="seller-offers-front" x1="5" y1="8" x2="23" y2="27" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#a78bfa" />
-        <stop offset="100%" stopColor="#6d28d9" />
+        <stop offset="0%" stopColor="#18181b" />
+        <stop offset="100%" stopColor="#475569" />
       </linearGradient>
       <linearGradient id="seller-offers-coin" x1="17" y1="14" x2="29" y2="26" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#fde047" />
-        <stop offset="100%" stopColor="#f59e0b" />
+        <stop offset="0%" stopColor="#27272a" />
+        <stop offset="100%" stopColor="#475569" />
       </linearGradient>
     </defs>
     {/* Back stacked offer sheet */}
@@ -165,10 +165,10 @@ const OffersActionIcon = () => (
     {/* Front offer ticket */}
     <rect x="4.5" y="7.5" width="18" height="20.5" rx="3.8" fill="url(#seller-offers-front)" />
     {/* Offer lines */}
-    <rect x="8" y="12" width="10.5" height="2.2" rx="1.1" fill="#ede9fe" />
-    <rect x="8" y="16.2" width="7.5" height="2.2" rx="1.1" fill="#ddd6fe" />
-    <rect x="8" y="20.4" width="5.5" height="2.2" rx="1.1" fill="#c4b5fd" />
-    {/* Gold offer coin badge */}
+    <rect x="8" y="12" width="10.5" height="2.2" rx="1.1" fill="#ffffff" />
+    <rect x="8" y="16.2" width="7.5" height="2.2" rx="1.1" fill="#e4e4e7" />
+    <rect x="8" y="20.4" width="5.5" height="2.2" rx="1.1" fill="#d4d4d8" />
+    {/* Black offer coin badge */}
     <circle cx="22.5" cy="21" r="6" fill="url(#seller-offers-coin)" stroke="#ffffff" strokeWidth="1.5" />
     <path
       d="M22.5 17.8v6.4M24.2 19.3c0-.7-.76-1.2-1.7-1.2s-1.7.5-1.7 1.2c0 .75.8 1.05 1.7 1.25.9.2 1.7.5 1.7 1.25 0 .7-.76 1.2-1.7 1.2s-1.7-.5-1.7-1.2"
@@ -183,18 +183,18 @@ const WalletActionIcon = () => (
   <svg viewBox="0 0 32 32" className="w-10 h-10" fill="none" aria-hidden="true">
     <defs>
       <linearGradient id="seller-wallet-bill" x1="8" y1="5" x2="24" y2="13" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#34d399" />
-        <stop offset="100%" stopColor="#059669" />
+        <stop offset="0%" stopColor="#3f3f46" />
+        <stop offset="100%" stopColor="#475569" />
       </linearGradient>
       <linearGradient id="seller-wallet-body" x1="4" y1="9" x2="27" y2="27" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#fbbf24" />
-        <stop offset="100%" stopColor="#d97706" />
+        <stop offset="0%" stopColor="#18181b" />
+        <stop offset="100%" stopColor="#475569" />
       </linearGradient>
     </defs>
     <path d="M8.5 10.5 21 6.2a2 2 0 0 1 2.55 1.24L25 11.5H8.5v-1Z" fill="url(#seller-wallet-bill)" />
     <rect x="4" y="10" width="22.5" height="16.5" rx="4.5" fill="url(#seller-wallet-body)" />
-    <path d="M19.5 15.5h8a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-8a3 3 0 0 1 0-6Z" fill="#fef3c7" />
-    <circle cx="20.2" cy="18.5" r="1.4" fill="#b45309" />
+    <path d="M19.5 15.5h8a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-8a3 3 0 0 1 0-6Z" fill="#ffffff" />
+    <circle cx="20.2" cy="18.5" r="1.4" fill="#475569" />
   </svg>
 );
 
@@ -412,7 +412,7 @@ export default function SellerHome() {
       <div className="max-w-xl mx-auto px-2.5 pt-[calc(env(safe-area-inset-top,1.5rem)+5.5rem)] pb-5 space-y-6">
 
         {/* ── ECO-REWARDS HERO CARD (MERCHANT REVENUE) ── */}
-        <div className="relative group overflow-hidden rounded-[24px] bg-gradient-to-br from-lime-500 to-lime-500 border border-lime-400/80 p-4 ">
+        <div className="relative group overflow-hidden rounded-[24px] bg-gradient-to-br from-lime-400 to-lime-400 border border-lime-400/80 p-4 ">
           <div className="relative z-10 flex flex-col gap-1">
             <div className="flex justify-between items-start mb-1">
               <div>
@@ -450,6 +450,7 @@ export default function SellerHome() {
             </div>
           </div>
         </div>
+        
 
         {/* ── QUICK ACTIONS ── */}
         <motion.div variants={itemVariants} className="!mt-4">
@@ -459,10 +460,10 @@ export default function SellerHome() {
             </h3>
             <div className="grid grid-cols-4 gap-1.5">
               {[
-                { label: 'Sell', icon: <SellActionIcon />, route: '/post-trade', color: 'bg-emerald-50 dark:bg-slate-800' },
-                { label: 'Listings', icon: <ListingsActionIcon />, route: '/inventory', color: 'bg-sky-50 dark:bg-slate-800' },
-                { label: 'Offers', icon: <OffersActionIcon />, route: '/my-trades', color: 'bg-purple-50 dark:bg-slate-800', badge: receivedOffers.filter((o: any) => o.status === 'pending').length },
-                { label: 'Wallet', icon: <WalletActionIcon />, route: '/seller-wallet', color: 'bg-amber-50 dark:bg-slate-800' },
+                { label: 'Sell', icon: <SellActionIcon />, route: '/post-trade', color: 'bg-slate-100 dark:bg-slate-800' },
+                { label: 'Listings', icon: <ListingsActionIcon />, route: '/inventory', color: 'bg-slate-100 dark:bg-slate-800' },
+                { label: 'Offers', icon: <OffersActionIcon />, route: '/my-trades', color: 'bg-slate-100 dark:bg-slate-800', badge: receivedOffers.filter((o: any) => o.status === 'pending').length },
+                { label: 'Wallet', icon: <WalletActionIcon />, route: '/seller-wallet', color: 'bg-slate-100 dark:bg-slate-800' },
               ].map((service) => (
                 <button
                   key={service.label}
@@ -502,11 +503,13 @@ export default function SellerHome() {
           </div>
         </motion.div>
 
+        
+
         {/* ── SELLER LEADERBOARD CARD ── */}
         <motion.div variants={itemVariants} className="!mt-3">
           <div
             onClick={() => navigate('/leaderboard')}
-            className="group relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#085078] to-[#003973] border border-[#003973]  p-4 flex items-center justify-between cursor-pointer hover:brightness-105 transition-all shadow-sm active:scale-[0.99]"
+            className="group relative overflow-hidden rounded-2xl bg-[#085078] border border-[#085078]  p-4 flex items-center justify-between cursor-pointer hover:brightness-105 transition-all shadow-sm active:scale-[0.99]"
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-white shrink-0 shadow-sm group-hover:scale-105 transition-transform">
@@ -532,6 +535,7 @@ export default function SellerHome() {
             </div>
           </div>
         </motion.div>
+        
 
         {/* ── BUSINESS TOOLS ── */}
         <div className="!mt-4">
