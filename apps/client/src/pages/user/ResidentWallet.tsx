@@ -207,11 +207,11 @@ export default function ResidentWallet() {
         <div className="relative z-10 max-w-lg mx-auto px-4">
 
           {/* Balance */}
-          <div className="mb-3 text-center">
+          <div className="mb-3 text-left pl-4">
             <p className="text-[10px] font-semibold text-white/80 uppercase tracking-[0.2em] mb-2">Available Balance</p>
-            <div className="flex items-center justify-center gap-2">
+            <div className="flex items-center justify-start gap-2">
               <span className="text-lg font-medium opacity-90 text-white">KSh</span>
-              <span className={`text-3xl font-bold leading-none tracking-tight transition-all duration-300 text-white ${!balanceVisible ? 'blur-lg select-none' : ''}`}>
+              <span className={`text-4xl font-bold leading-none tracking-tight transition-all duration-300 text-white ${!balanceVisible ? 'blur-lg select-none' : ''}`}>
                 {Number(cashBalance).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </span>
               <button onClick={() => setBalanceVisible(!balanceVisible)} className="p-2 hover:bg-white/15 rounded-full transition-colors active:scale-90">
@@ -221,7 +221,7 @@ export default function ResidentWallet() {
           </div>
 
           {/* Secure Klin Wallet */}
-          <div className="flex justify-center mb-5">
+          <div className="flex justify-start mb-5 pl-4">
             <div className="flex items-center gap-1.5 text-[9px] font-bold text-white/80 uppercase tracking-widest bg-white/10 px-3.5 py-1 rounded-full border border-white/15 shadow-sm">
               <ShieldCheck className="w-3.5 h-3.5" /> Secure Klin Wallet
             </div>

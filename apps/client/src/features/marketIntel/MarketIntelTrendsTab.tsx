@@ -5,9 +5,10 @@ import type { MarketIntelData } from './marketIntel.types';
 interface MarketIntelTrendsTabProps {
   marketData: MarketIntelData;
   profile?: any;
+  isLoading?: boolean;
 }
 
-export default function MarketIntelTrendsTab({ marketData, profile }: MarketIntelTrendsTabProps) {
+export default function MarketIntelTrendsTab({ marketData, profile, isLoading = false }: MarketIntelTrendsTabProps) {
   const formatText = (text: string) => {
     if (!text) return text;
     return text.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
@@ -43,6 +44,35 @@ export default function MarketIntelTrendsTab({ marketData, profile }: MarketInte
       return b.score - a.score;
     })
     .slice(0, 5);
+
+  if (isLoading) {
+    return (
+      <div className="space-y-4 pb-6">
+        <div className="bg-gradient-to-br from-[#1178ab] to-[#085078] rounded-2xl p-4 text-white space-y-3 shadow-xs">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <BrainCircuit className="w-4 h-4 text-sky-200 animate-pulse" />
+              <h2 className="text-sm font-bold text-white tracking-tight">AI Market Trends</h2>
+            </div>
+            <span className="text-[10px] font-semibold text-sky-100/80">Analyzing signals…</span>
+          </div>
+          <div className="h-10 rounded-xl bg-white/10 animate-pulse" />
+        </div>
+        {[0, 1, 2].map((i) => (
+          <motion.div
+            key={i}
+            animate={{ opacity: [0.45, 0.85, 0.45] }}
+            transition={{ duration: 1.4, repeat: Infinity, delay: i * 0.15, ease: 'easeInOut' }}
+            className="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-100 dark:border-slate-700/50 space-y-2.5"
+          >
+            <div className="w-32 h-3.5 rounded bg-slate-200 dark:bg-slate-700" />
+            <div className="w-full h-3 rounded bg-slate-100 dark:bg-slate-700/60" />
+            <div className="w-2/3 h-3 rounded bg-slate-100 dark:bg-slate-700/60" />
+          </motion.div>
+        ))}
+      </div>
+    );
+  }
 
   return (
     <motion.div

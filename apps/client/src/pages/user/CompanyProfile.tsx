@@ -175,14 +175,14 @@ export default function CompanyProfile() {
 
       <div className="w-full pt-[calc(env(safe-area-inset-top,1rem)+3.75rem)] pb-12 px-1.5 space-y-5 max-w-lg mx-auto">
         {/* ── HERO CARD ── */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-800 to-emerald-700 p-4 text-white shadow-xs">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-600 to-primary p-4 text-white shadow-xs">
           <div className="absolute top-0 right-0 w-64 h-64 bg-white/20 rounded-full blur-[80px] -mr-20 -mt-20 pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-40 h-40 bg-indigo-300/20 rounded-full blur-[60px] -ml-10 -mb-10 pointer-events-none" />
           
           <div className="relative z-10">
             <div className="flex items-start gap-4 mb-5">
               <div className="relative w-[84px] h-[84px] shrink-0">
-                <div className="w-full h-full rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center text-4xl overflow-hidden shadow-inner border-[2px] border-white/20">
+                <div className="w-full h-full rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-4xl overflow-hidden shadow-inner border-[2px] border-white/20">
                   {company?.avatarUrl || company?.avatar_url ? (
                     <img src={getThumbnailUrl(company.avatarUrl || company.avatar_url, { width: 250 })} className="w-full h-full object-cover" alt="" />
                   ) : (
@@ -229,7 +229,7 @@ export default function CompanyProfile() {
               </div>
             </div>
 
-            <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-2.5 flex items-center justify-between shadow-xs">
+            <div className="bg-white/10  border border-white/20 rounded-xl p-2.5 flex items-center justify-between shadow-xs">
               <div className="flex flex-col items-center justify-center flex-1 border-r border-white/30 last:border-0">
                 <Package className="w-4 h-4 text-white/90 mb-1" />
                 <p className="text-[13px] font-bold text-white leading-none mb-0.5">{Number(company?.total_pickups || 1)}</p>
@@ -253,7 +253,7 @@ export default function CompanyProfile() {
         {materials.length > 0 && (
           <section className="space-y-2.5">
             <div className="flex items-center justify-between px-0.5">
-              <h3 className="text-[15px] font-bold text-slate-900 dark:text-white tracking-tight">
+              <h3 className="text-[14px] font-semibold text-slate-600 dark:text-white tracking-tight">
                 Accepted Materials
               </h3>
               <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500">
@@ -261,7 +261,7 @@ export default function CompanyProfile() {
               </span>
             </div>
 
-            <div className="flex gap-2.5 overflow-x-auto no-scrollbar pb-1 snap-x">
+            <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 snap-x">
               {materials.map((m: string) => {
                 const imgPath = getMaterialImage(m);
                 const rate = getMaterialRate(m);
@@ -303,7 +303,7 @@ export default function CompanyProfile() {
         <section className="space-y-2">
           <div className="flex items-center justify-between px-0.5">
             <div className="flex items-center gap-1.5">
-              <h3 className="text-[15px] font-bold text-slate-900 dark:text-white tracking-tight">
+              <h3 className="text-[14px] font-semibold text-slate-600 dark:text-white tracking-tight">
                 What customers say
               </h3>
               {reviewCount > 0 && (
@@ -378,7 +378,7 @@ export default function CompanyProfile() {
           <motion.button
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate(`/book-pickup?agentId=${agentId}&companyName=${encodeURIComponent(company?.company_name || company?.name || '')}`)}
-            className="w-full py-4 bg-emerald-950 hover:bg-emerald-900 text-white rounded-2xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors"
+            className="w-full py-4 bg-emerald-600  text-white rounded-2xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors"
           >
             <Truck className="w-4 h-4" />
             Book This Agent

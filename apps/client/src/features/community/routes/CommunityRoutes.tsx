@@ -6,7 +6,6 @@ const CommunityCollective = lazy(() => import('../../../pages/user/CommunityColl
 const GroupCollectionRFQs = lazy(() => import('../../../pages/user/GroupCollectionRFQs'));
 const IndividualRFQs = lazy(() => import('../../../pages/user/IndividualRFQs'));
 const GroupCollectionRFQDetails = lazy(() => import('../../../pages/user/GroupCollectionRFQDetails'));
-const FinancingHub = lazy(() => import('../../../pages/user/FinancingHub'));
 
 export function getCommunityRoutes() {
   return (
@@ -15,7 +14,6 @@ export function getCommunityRoutes() {
       <Route path="/group-rfqs" element={<ProtectedRoute><GroupCollectionRFQs /></ProtectedRoute>} />
       <Route path="/individual-rfqs" element={<ProtectedRoute><IndividualRFQs /></ProtectedRoute>} />
       <Route path="/group-rfqs/:id" element={<ProtectedRoute><GroupCollectionRFQDetails /></ProtectedRoute>} />
-      <Route path="/financing" element={<ProtectedRoute><FinancingHub /></ProtectedRoute>} />
     </>
   );
 }

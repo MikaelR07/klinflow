@@ -544,8 +544,8 @@ function CollectionCard({
       tabIndex={0}
       className="bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 shadow-xs hover:shadow-md transition-all p-3 flex gap-3 cursor-pointer group active:scale-[0.99] relative overflow-hidden"
     >
-      {/* ── LEFT: IMAGE HOLDER (w-28 h-28) ── */}
-      <div className="w-28 h-28 shrink-0 rounded-xl overflow-hidden bg-white dark:bg-slate-900 relative border border-slate-200/60 dark:border-slate-700/60">
+      {/* ── LEFT: IMAGE HOLDER (w-24 h-24) ── */}
+      <div className="w-20 h-20 shrink-0 rounded-xl overflow-hidden bg-white dark:bg-slate-900 relative border border-slate-200/60 dark:border-slate-700/60">
         <img
           src={collection.image}
           alt={collection.name}

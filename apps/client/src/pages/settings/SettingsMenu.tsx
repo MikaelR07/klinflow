@@ -8,7 +8,6 @@ import {
   Brain, Zap, ArrowUpRight, ArrowDownLeft, Package,
   TrendingUp, Globe, BarChart3, Briefcase, Award, History, Building2,
   Users, Star, CreditCard, ChevronDown, CheckCircle2, X, Plus, Info,
-  IdCard,
   ChartBar,
   BarChart2,
   Copy,
@@ -168,23 +167,6 @@ export default function SettingsMenu() {
         {/* ── VERIFICATION + SETTINGS LINKS ── */}
         <div className="bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 overflow-hidden shadow-sm">
           <div className="divide-y divide-slate-50 dark:divide-slate-800">
-            {/* Seller-Only: Klin Resumé Row */}
-            {isSeller && (
-              <button
-                onClick={() => navigate('/circular-resume')}
-                className="w-full flex items-center gap-4 p-5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group"
-              >
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
-                  <IdCard className="w-5 h-5" />
-                </div>
-                <div className="flex-1 text-left">
-                  <p className="text-sm font-semibold text-slate-900 dark:text-white">Klin Resumé</p>
-                  <p className="text-[10px] text-slate-400 capitalize tracking-widest mt-0.5">Circular Identity & Credentials</p>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-300" />
-              </button>
-            )}
-
             {/* Seller-Only: Verification Row */}
             {isSeller && (
               <button

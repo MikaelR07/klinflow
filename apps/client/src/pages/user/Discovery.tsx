@@ -40,18 +40,6 @@ export default function DiscoveryHub() {
   const [showFilters, setShowFilters] = useState(false);
   const [userCoords, setUserCoords] = useState<{ lat: number; lng: number } | null>(null);
   const [locationStatus, setLocationStatus] = useState<'requesting' | 'granted' | 'denied' | 'idle'>('idle');
-  const [currentSlide, setCurrentSlide] = useState(0);
-
-  const bannerImages = ['/vectors/discover2.webp', '/vectors/discover.webp'];
-
-  // Auto-rotate carousel
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide(prev => (prev + 1) % bannerImages.length);
-    }, 12000); // Change every 12 seconds
-
-    return () => clearInterval(interval);
-  }, []);
 
   const materials = ['all', 'recyclable', 'metal', 'ewaste', 'paper', 'glass', 'organic', 'general'];
 
@@ -186,31 +174,14 @@ export default function DiscoveryHub() {
 
       <div className="w-full max-w-lg mx-auto pt-[calc(env(safe-area-inset-top,1rem)+9.25rem)] pb-8 px-1.5 space-y-4">
 
-        {/* ── BANNER CAROUSEL ── */}
+        {/* ── BANNER HERO ── */}
         <div className="px-0">
           <div className="relative w-full aspect-[2.5/1] max-h-48 overflow-hidden rounded-2xl shadow-xs">
-            {bannerImages.map((img, index) => (
-              <img
-                key={img}
-                src={img}
-                alt={`Banner ${index + 1}`}
-                className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-in-out ${
-                  index === currentSlide ? 'opacity-100' : 'opacity-0'
-                }`}
-              />
-            ))}
-            {/* Carousel Dots */}
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-              {bannerImages.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentSlide(index)}
-                  className={`w-2 h-2 rounded-full transition-all ${
-                    index === currentSlide ? 'bg-slate-900 w-6' : 'bg-slate-900/50'
-                  }`}
-                />
-              ))}
-            </div>
+            <img
+              src="/vectors/discover2.webp"
+              alt="Discovery Banner"
+              className="absolute inset-0 w-full h-full object-cover object-center"
+            />
           </div>
         </div>
 

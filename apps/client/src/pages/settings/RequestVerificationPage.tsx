@@ -119,10 +119,10 @@ export default function RequestVerificationPage() {
               </div>
 
               <button 
-                onClick={() => navigate('/circular-resume')} 
+                onClick={() => navigate('/settings')} 
                 className="w-full px-6 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl font-bold text-sm active:scale-95 transition-all shadow-lg hover:bg-slate-800 dark:hover:bg-slate-100 flex items-center justify-center gap-2"
               >
-                View Circular Resume <ArrowLeft className="w-4 h-4 rotate-180" />
+                Back to Settings <ArrowLeft className="w-4 h-4 rotate-180" />
               </button>
             </div>
           </motion.div>
@@ -149,8 +149,8 @@ export default function RequestVerificationPage() {
             </div>
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">Request Submitted</h2>
             <p className="text-sm text-slate-500 max-w-xs mx-auto">Our team will review your information and verify your identity within 24-48 hours. You'll receive a notification once approved.</p>
-            <button onClick={() => navigate('/circular-resume')} className="px-6 py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl font-bold text-sm active:scale-95 transition-all">
-              Back to Resume
+            <button onClick={() => navigate('/settings')} className="px-6 py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl font-bold text-sm active:scale-95 transition-all">
+              Back to Settings
             </button>
           </motion.div>
         </main>

@@ -1,10 +1,97 @@
 import { useEffect, useState, useMemo, memo } from 'react';
+import { motion } from 'framer-motion';
 import { Crown, Medal, Info, ArrowLeft, Sparkles, Recycle, Trophy, TrendingUp, User as UserIcon, ChevronUp } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@klinflow/core/stores/authStore';
 import { supabase } from '@klinflow/supabase';
 import { getThumbnailUrl } from '@klinflow/core/utils/imageUtils';
 import { OptimizedImage } from '@klinflow/ui';
+
+// ── SHARED LEADERBOARD LOADING STATE ─────────────────────────────────────────
+
+function LeaderboardLoading({ title, subtitle }: { title: string; subtitle: string }) {
+  return (
+    <div className="min-h-[72vh] flex flex-col items-center justify-center px-6 py-10 text-center">
+      {/* Animated Trophy & Rising Podium */}
+      <div className="relative mb-6 flex flex-col items-center">
+        <motion.div
+          animate={{ scale: [1, 1.18, 1], opacity: [0.35, 0.65, 0.35] }}
+          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -inset-4 rounded-full bg-emerald-400/20 blur-xl pointer-events-none"
+        />
+
+        <motion.div
+          animate={{ y: [0, -6, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+          className="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-600/20 border border-emerald-400/40"
+        >
+          <Trophy className="w-8 h-8 text-amber-300" />
+          <motion.div
+            animate={{ scale: [0.8, 1.25, 0.8], opacity: [0.5, 1, 0.5] }}
+            transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-amber-400 flex items-center justify-center shadow-sm ring-2 ring-white dark:ring-slate-800"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-emerald-950" />
+          </motion.div>
+        </motion.div>
+
+        {/* Mini animated podium bars */}
+        <div className="flex items-end gap-1.5 mt-4 h-7">
+          {[
+            { h: 16, delay: 0.15, color: 'bg-slate-300 dark:bg-slate-600' },
+            { h: 26, delay: 0, color: 'bg-amber-400' },
+            { h: 12, delay: 0.3, color: 'bg-emerald-500/70' },
+          ].map((bar, idx) => (
+            <motion.div
+              key={idx}
+              animate={{ scaleY: [0.6, 1, 0.6], opacity: [0.65, 1, 0.65] }}
+              transition={{ duration: 1.2, repeat: Infinity, delay: bar.delay, ease: 'easeInOut' }}
+              style={{ height: bar.h, originY: 1 }}
+              className={`w-3.5 rounded-t-md ${bar.color}`}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Title & Subtitle */}
+      <motion.div
+        initial={{ opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35 }}
+        className="space-y-1 mb-7"
+      >
+        <h3 className="text-base font-bold text-slate-800 dark:text-white tracking-tight">
+          {title}
+        </h3>
+        <p className="text-xs font-medium text-slate-500 dark:text-slate-400 max-w-[240px] mx-auto">
+          {subtitle}
+        </p>
+      </motion.div>
+
+      {/* Subtle Skeleton Standings Preview */}
+      <div className="w-full max-w-xs space-y-2.5">
+        {[0, 1, 2].map((i) => (
+          <motion.div
+            key={i}
+            animate={{ opacity: [0.45, 0.85, 0.45] }}
+            transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.18, ease: 'easeInOut' }}
+            className="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-700/50"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-5 h-3 rounded bg-slate-200 dark:bg-slate-700" />
+              <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700" />
+              <div className="space-y-1.5 text-left">
+                <div className="w-24 h-2.5 rounded bg-slate-200 dark:bg-slate-700" />
+                <div className="w-14 h-2 rounded bg-slate-200/70 dark:bg-slate-700/60" />
+              </div>
+            </div>
+            <div className="w-12 h-3 rounded bg-emerald-500/20" />
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 // ── PODIUM SLOT (Shared by both Resident & Seller) ─────────────────────────
 
@@ -261,9 +348,10 @@ function SellerLeaderboard() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="w-10 h-10 border-4 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin" />
-      </div>
+      <LeaderboardLoading
+        title="Loading Market Masters"
+        subtitle="Ranking top merchants & weekly trade standings…"
+      />
     );
   }
 
@@ -500,9 +588,10 @@ export default function Leaderboard() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
-      </div>
+      <LeaderboardLoading
+        title="Loading Wall of Fame"
+        subtitle="Gathering top recyclers & community rankings…"
+      />
     );
   }
 

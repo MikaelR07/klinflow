@@ -202,7 +202,7 @@ export default function Login() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-3.5 mt-2 bg-emerald-950 hover:bg-emerald-900 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white rounded-2xl font-bold text-[14px] transition-all flex justify-center items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed active:scale-[0.98]"
+                className="w-full py-3.5 mt-2 bg-emerald-600 hover:bg-emerald-900 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white rounded-2xl font-bold text-[14px] transition-all flex justify-center items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed active:scale-[0.98]"
               >
                 {isLoading && recoveryStep === 'none' ? (
                   <Loader2 className="w-5 h-5 animate-spin" />

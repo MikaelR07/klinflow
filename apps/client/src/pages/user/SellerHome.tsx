@@ -46,7 +46,14 @@ import {
   ChevronDown,
   BarChart3Icon,
   ChevronDownCircle,
-  ScrollText
+  ScrollText,
+  Tag,
+  HandCoins,
+  BookText,
+  LucideTestTubeDiagonal,
+  LucideTag,
+  CircleDollarSign,
+  WalletCards
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useBookingStore } from '@klinflow/core/stores/bookingStore';
@@ -370,11 +377,11 @@ export default function SellerHome() {
       <PushNotificationModal isOpen={showPushPrompt} onClose={handleDismissPush} />
 
       {/* ── TOP NAV (FIXED) ── */}
-      <div className={`fixed top-0 left-0 right-0 z-50 pt-[calc(env(safe-area-inset-top,1.5rem)+1rem)] pb-2.5 transition-all duration-300 ${isScrolled ? 'bg-white dark:bg-slate-800/90 backdrop-blur-md shadow-md border-b border-slate-200 dark:border-slate-700' : 'bg-white dark:bg-slate-800'}`}>
+      <div className={`fixed top-0 left-0 right-0 z-50 pt-[calc(env(safe-area-inset-top,1.5rem)+1rem)] pb-2.5 transition-all duration-300 ${isScrolled ? 'bg-white/95 dark:bg-slate-800/95 backdrop-blur-md shadow-md border-b border-slate-200 dark:border-slate-700' : 'bg-transparent'}`}>
         <div className="max-w-xl mx-auto px-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full bg-white/20 backdrop-blur-md p-[2px] shadow-sm border border-white/20">
-              <div className="w-full h-full rounded-full bg-emerald-700 flex items-center justify-center overflow-hidden">
+            <div className={`w-11 h-11 rounded-full backdrop-blur-md p-[2px] shadow-sm border ${isScrolled ? 'bg-white/20 border-slate-200 dark:border-slate-600' : 'bg-white/20 border-white/30'}`}>
+              <div className="w-full h-full rounded-full bg-emerald-800 flex items-center justify-center overflow-hidden">
                 {profile?.avatarUrl ? (
                   <OptimizedImage src={getThumbnailUrl(profile.avatarUrl, { width: 100 })} className="w-full h-full object-cover" wrapperClassName="w-full h-full" />
                 ) : (
@@ -383,11 +390,11 @@ export default function SellerHome() {
               </div>
             </div>
             <div>
-              <h1 className="text-[17px] font-bold text-slate-700 dark:text-white tracking-wide leading-none">
+              <h1 className={`text-[17px] font-bold tracking-wide leading-none transition-colors ${isScrolled ? 'text-slate-700 dark:text-white' : 'text-white'}`}>
                 Hello, {(profile?.fullName || profile?.name || 'Merchant').split(' ')[0]}!👋
               </h1>
-              <div className="flex items-center gap-1.5 mt-1 text-[10px] text-slate-600 dark:text-slate-300 font-semibold capitalize tracking-wider bg-slate-100 dark:bg-slate-700/50 backdrop-blur-sm px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-600 w-fit">
-                <MapPin className={`w-3 h-3 ${status === 'tracking' ? 'animate-pulse text-emerald-400' : ''}`} />
+              <div className={`flex items-center gap-1.5 mt-1 text-[10px] font-semibold capitalize tracking-wider backdrop-blur-sm px-2.5 py-0.5 rounded-full border w-fit transition-colors ${isScrolled ? 'text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 border-slate-200 dark:border-slate-600' : 'text-white/90 bg-white/15 border-white/20'}`}>
+                <MapPin className={`w-3 h-3 ${status === 'tracking' ? (isScrolled ? 'animate-pulse text-emerald-500' : 'animate-pulse text-emerald-200') : ''}`} />
                 {status === 'tracking' ? (liveAddress || "Live GPS") : (status === 'stale' && liveAddress ? ("⏳ " + liveAddress) : (profile?.location?.estate || profile?.estate || "Location not set"))}
               </div>
             </div>
@@ -395,9 +402,9 @@ export default function SellerHome() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => navigate('/notifications')}
-              className="relative w-11 h-11 shrink-0 rounded-2xl bg-slate-100 dark:bg-slate-700/50 backdrop-blur-sm border border-slate-200 dark:border-slate-600 flex items-center justify-center shadow-sm hover:bg-slate-200 dark:hover:bg-slate-600 transition-all active:scale-95 group"
+              className={`relative w-11 h-11 shrink-0 rounded-2xl backdrop-blur-sm border flex items-center justify-center shadow-sm transition-all active:scale-95 group ${isScrolled ? 'bg-slate-100 dark:bg-slate-700/50 border-slate-200 dark:border-slate-600 hover:bg-slate-200 dark:hover:bg-slate-600' : 'bg-white/15 border-white/20 hover:bg-white/25'}`}
             >
-              <Bell className="w-5 h-5 text-slate-900 dark:text-slate-300 group-hover:animate-swing" />
+              <Bell className={`w-5 h-5 group-hover:animate-swing ${isScrolled ? 'text-slate-900 dark:text-slate-300' : 'text-white'}`} />
               {Number(unreadCount) > 0 && (
                 <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-red-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center ring-2 ring-white dark:ring-slate-800 shadow-md animate-in zoom-in">
                   {unreadCount}
@@ -408,68 +415,105 @@ export default function SellerHome() {
         </div>
       </div>
 
-      {/* ── Page Content ── */}
-      <div className="max-w-xl mx-auto px-2.5 pt-[calc(env(safe-area-inset-top,1.5rem)+5.5rem)] pb-5 space-y-6">
+      {/* ── TOP SECTION WITH BACKGROUND COLOR ── */}
+      <div className="bg-gradient-to-br from-emerald-600 to-emerald-700 text-white relative overflow-hidden rounded-b-[1rem] pb-7 pt-[calc(env(safe-area-inset-top,1.5rem)+6.5rem)] shadow-sm">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[4.5rem] right-14 text-white/20 -rotate-12"
+          style={{
+            maskImage: 'linear-gradient(to bottom left, rgba(0,0,0,0.9) 10%, transparent 78%)',
+            WebkitMaskImage: 'linear-gradient(to bottom left, rgba(0,0,0,0.9) 10%, transparent 78%)',
+          }}
+        >
+          <Sparkles className="w-24 h-24 stroke-[1.5]" />
+        </div>
 
-        {/* ── ECO-REWARDS HERO CARD (MERCHANT REVENUE) ── */}
-        <div className="relative group overflow-hidden rounded-[24px] bg-gradient-to-br from-lime-400 to-lime-400 border border-lime-400/80 p-4 ">
-          <div className="relative z-10 flex flex-col gap-1">
-            <div className="flex justify-between items-start mb-1">
-              <div>
-                <p className="text-[10px] font-bold text-emerald-950/80 uppercase tracking-widest mb-1 flex items-center gap-1">
-                  <Wallet className="w-4 h-4 text-emerald-950" /> Wallet Balance
-                </p>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-xl font-bold text-emerald-950/80">Ksh</span>
-                  <h2 className="text-2xl font-bold text-emerald-950 tracking-tighter leading-none">
-                    {Number(cashBalance).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                  </h2>
-                </div>
+        <div className="relative z-10 max-w-xl mx-auto px-5 flex flex-col gap-3">
+          <div className="flex items-center justify-between gap-3">
+            <div onClick={() => navigate('/seller-wallet')} className="cursor-pointer group/bal w-fit">
+              <p className="text-[10px] font-bold text-emerald-100 uppercase tracking-widest mb-1 flex items-center gap-1 group-hover/bal:text-white transition-colors">
+                Available Balance
+              </p>
+              <div className="flex items-baseline gap-1">
+                <span className="text-xl font-bold text-emerald-100">Ksh</span>
+                <h2 className="text-3xl font-bold text-white tracking-tighter leading-none">
+                  {Number(cashBalance).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                </h2>
               </div>
-              <button
-                onClick={() => setShowWithdrawModal(true)}
-                className="bg-emerald-950 text-white hover:bg-emerald-900 mt-1 px-5 py-3 rounded-2xl text-sm font-bold capitalize tracking-widest transition-all active:scale-95"
-              >
-                Withdraw
-              </button>
             </div>
 
-            <div className="flex items-center gap-1 pt-2 border-t border-emerald-950/15">
-              <div className="flex-1 bg-black/10 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/5">
-                <span className="text-base font-bold text-emerald-950">{totalDeals}</span>
-                <span className="text-[9px] font-bold text-emerald-950/80 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Handshake className="w-3 h-3 text-emerald-950" /> Active Trades</span>
-              </div>
-              <div className="flex-1 bg-black/10 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/5">
-                <span className="text-base font-bold text-emerald-950">{totalSoldKg}</span>
-                <span className="text-[9px] font-bold text-emerald-950/80 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Scale className="w-3 h-3 text-emerald-950" /> KG Sold</span>
-              </div>
-              <div className="flex-1 bg-black/10 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/5">
-                <span className="text-base font-bold text-emerald-950">{gfpBalance.toLocaleString()}</span>
-                <span className="text-[9px] font-bold text-emerald-950/80 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Sparkles className="w-3 h-3 shrink-0 text-emerald-950" /> Green Points</span>
-              </div>
+            <button
+              type="button"
+              onClick={() => navigate('/seller-wallet')}
+              className="bg-amber-400  border border-amber-400 text-emerald-950 px-5 py-3 rounded-2xl text-sm font-bold tracking-wider flex items-center gap-1.5 transition-all active:scale-95 shrink-0"
+            >
+              <Wallet className="w-4 h-4" />
+              Wallet
+            </button>
+          </div>
+
+          <div className="flex items-center gap-1.5 pt-3 border-t border-white/15">
+            <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
+              <span className="text-base font-bold text-white">{totalDeals}</span>
+              <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Handshake className="w-3 h-3 text-emerald-100" /> Active Trades</span>
+            </div>
+            <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
+              <span className="text-base font-bold text-white">{totalSoldKg}</span>
+              <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Scale className="w-3 h-3 text-emerald-100" /> KG Sold</span>
+            </div>
+            <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
+              <span className="text-base font-bold text-white">{gfpBalance.toLocaleString()}</span>
+              <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Sparkles className="w-3 h-3 shrink-0 text-emerald-100" /> Green Points</span>
             </div>
           </div>
         </div>
-        
+      </div>
 
+      {/* ── Page Content ── */}
+      <div className="max-w-xl mx-auto px-2.5 pt-4 pb-5 space-y-6">
+        
         {/* ── QUICK ACTIONS ── */}
-        <motion.div variants={itemVariants} className="!mt-4">
+        <motion.div variants={itemVariants} >
           <div className="space-y-2">
             <h3 className="text-[12px] font-semibold text-slate-600 dark:text-white capitalize tracking-widest px-1">
               Quick Actions
             </h3>
-            <div className="grid grid-cols-4 gap-1.5">
+            <div className="grid grid-cols-3 gap-1.5">
               {[
-                { label: 'Sell', icon: <SellActionIcon />, route: '/post-trade', color: 'bg-slate-100 dark:bg-slate-800' },
-                { label: 'Listings', icon: <ListingsActionIcon />, route: '/inventory', color: 'bg-slate-100 dark:bg-slate-800' },
-                { label: 'Offers', icon: <OffersActionIcon />, route: '/my-trades', color: 'bg-slate-100 dark:bg-slate-800', badge: receivedOffers.filter((o: any) => o.status === 'pending').length },
-                { label: 'Wallet', icon: <WalletActionIcon />, route: '/seller-wallet', color: 'bg-slate-100 dark:bg-slate-800' },
+                {
+                  label: 'Sell',
+                  icon: (
+                    <div className="relative flex items-center justify-center">
+                      <Tag className="w-7 h-7 text-emerald-700 dark:text-emerald-400" />
+                      <span className="absolute -bottom-1 -right-1.5 w-3.5 h-3.5 rounded-full bg-emerald-700 dark:bg-emerald-400 text-white dark:text-slate-950 flex items-center justify-center ring-2 ring-emerald-50 dark:ring-slate-900">
+                        <Plus className="w-2.5 h-2.5 stroke-[3]" />
+                      </span>
+                    </div>
+                  ),
+                  route: '/post-trade',
+                  color: 'bg-emerald-50 dark:bg-emerald-950/60',
+                },
+                { label: 'Listings', icon: <Package className="w-7 h-7 text-emerald-700 dark:text-emerald-400" />, route: '/inventory', color: 'bg-emerald-50 dark:bg-emerald-950/60' },
+                {
+                  label: 'Offers',
+                  icon: (
+                    <div className="relative flex items-center justify-center">
+                      <BookText className="w-7 h-7 text-emerald-700 dark:text-emerald-400" />
+                      <span className="absolute -bottom-1 -right-1.5 w-3.5 h-3.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center">
+                        <CircleDollarSign className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 stroke-[2.2]" />
+                      </span>
+                    </div>
+                  ),
+                  route: '/my-trades',
+                  color: 'bg-emerald-50 dark:bg-emerald-950/60',
+                  badge: receivedOffers.filter((o: any) => o.status === 'pending').length,
+                },
               ].map((service) => (
                 <button
                   key={service.label}
                   type="button"
                   onClick={() => navigate(service.route)}
-                  className="bg-slate-50 dark:bg-slate-900 border border-slate-50 dark:border-slate-700/50 rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1 shadow-sm group"
+                  className="bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/50 rounded-2xl p-2 flex flex-col items-center justify-center gap-1 shadow-sm group"
                 >
                   <div className={`relative w-11 h-11 rounded-xl flex items-center justify-center ${service.color} group-hover:scale-110 transition-transform`}>
                     {service.badge && service.badge > 0 ? (
@@ -488,15 +532,15 @@ export default function SellerHome() {
 
         {/* ── KLINFLOW BANNERS ── */}
         <motion.div variants={itemVariants} className="!mt-3">
-          <div className="flex gap-2.5 overflow-x-auto pb-3 custom-scrollbar snap-x snap-mandatory pr-6">
+          <div className="flex overflow-x-auto pb-3 custom-scrollbar snap-x snap-mandatory">
             {/* Banner 1 */}
-            <div className="shrink-0 w-[98%] sm:w-[96%] snap-center relative bg-gradient-to-r from-[#e7f5ed] to-[#c6eed5] dark:from-emerald-900/50 dark:to-emerald-800/50 rounded-[16px] overflow-hidden shadow-sm border border-blue-900/50 dark:border-blue-900/50 aspect-[3/1]">
-              <img src="/vectors/ecoBanner2.webp" alt="Promo" className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" />
+            <div className="shrink-0 w-full snap-start relative bg-gradient-to-r from-[#e7f5ed] to-[#c6eed5] dark:from-emerald-900/50 dark:to-emerald-800/50 rounded-[16px] overflow-hidden shadow-sm border border-blue-900/50 dark:border-blue-900/50 aspect-[2/0.55]">
+              <img src="/vectors/ecoBanner2.webp" alt="Promo" className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
             </div>
 
             {/* Banner 2 */}
-            <div className="shrink-0 w-[98%] sm:w-[96%] snap-center relative rounded-[16px] overflow-hidden shadow-sm border border-slate-200/50 dark:border-slate-700/50 aspect-[3/1] bg-slate-900">
+            <div className="shrink-0 w-full snap-start relative rounded-[16px] overflow-hidden shadow-sm border border-slate-200/50 dark:border-slate-700/50 aspect-[2/0.55] bg-slate-900">
               <img src="/vectors/ecoBanner.webp" alt="Promo 2" className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
             </div>
@@ -509,29 +553,29 @@ export default function SellerHome() {
         <motion.div variants={itemVariants} className="!mt-3">
           <div
             onClick={() => navigate('/leaderboard')}
-            className="group relative overflow-hidden rounded-2xl bg-[#085078] border border-[#085078]  p-4 flex items-center justify-between cursor-pointer hover:brightness-105 transition-all shadow-sm active:scale-[0.99]"
+            className="group relative overflow-hidden rounded-2xl bg-[#1178ab]  border border-[#1178ab] p-4 flex items-center justify-between "
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-white shrink-0 shadow-sm group-hover:scale-105 transition-transform">
-                <Trophy className="w-6 h-6 text-white" />
+              <div className="w-10 h-10 rounded-xl bg-white/20  flex items-center justify-center text-white  shrink-0 transition-transform">
+                <Trophy className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[12px] font-bold text-white leading-tight">
+                  <span className="text-[12px] font-bold text-lime-400 dark:text-white leading-tight">
                     Merchant Leaderboard
                   </span>
-                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-white/20 text-white tracking-wider uppercase">
+                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-slate-500/10 text-white dark:text-emerald-300 tracking-wider uppercase">
                     Rankings
                   </span>
                 </div>
-                <p className="text-[11px] text-amber-50 font-medium mt-0.5">
+                <p className="text-[11px] text-slate-200 dark:text-slate-400 font-medium mt-0.5">
                   View top sellers & weekly performance standings
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-0.5 text-white/80 group-hover:text-white transition-colors shrink-0">
-              <span className="text-[11px] font-semibold hidden sm:inline">View</span>
-              <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            <div className="flex items-center gap-0.5 text-slate-400 group-hover:text-slate-700 dark:group-hover:text-white transition-colors shrink-0">
+              <span className="text-[11px] font-semibold text-white hidden sm:inline">View</span>
+              <ChevronRight className="w-4 h-4 text-white" />
             </div>
           </div>
         </motion.div>

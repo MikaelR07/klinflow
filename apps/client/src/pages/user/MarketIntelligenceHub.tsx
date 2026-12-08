@@ -40,22 +40,27 @@ export default function MarketIntelligenceHub() {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [rfqsList, setRfqsList] = useState<MarketIntelRFQ[]>([]);
   const [marketData, setMarketData] = useState<MarketIntelData>({ commodity_trends: [] });
+  const [isLoading, setIsLoading] = useState(true);
+
+  const formatMarketData = (data: any) => {
+    let dataStr = JSON.stringify(data);
+    const materials = useServiceStore.getState().materialPrices || [];
+    materials.forEach(m => {
+      if (m.id && dataStr.includes(m.id)) {
+        // Format material name nicely (e.g. metal_aluminum -> Metal Aluminum)
+        const formattedName = m.material_name.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+        dataStr = dataStr.replace(new RegExp(m.id, 'g'), formattedName);
+      }
+    });
+    return JSON.parse(dataStr);
+  };
 
   // Fetch Market Intelligence Data
   const fetchIntelligence = async () => {
     try {
       const { data, error } = await supabase.rpc('get_market_intelligence');
       if (!error && data) {
-        let dataStr = JSON.stringify(data);
-        const materials = useServiceStore.getState().materialPrices || [];
-        materials.forEach(m => {
-          if (m.id && dataStr.includes(m.id)) {
-            // Format material name nicely (e.g. metal_aluminum -> Metal Aluminum)
-            const formattedName = m.material_name.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
-            dataStr = dataStr.replace(new RegExp(m.id, 'g'), formattedName);
-          }
-        });
-        setMarketData(JSON.parse(dataStr));
+        setMarketData(formatMarketData(data));
       }
     } catch (err) {
       console.error('Failed to fetch market intelligence:', err);
@@ -63,13 +68,27 @@ export default function MarketIntelligenceHub() {
   };
 
   useEffect(() => {
-    fetchPrices();
-    Promise.all([
-      useServiceStore.getState().fetchMaterialPrices(),
-      useServiceStore.getState().fetchCategories()
-    ]).then(() => {
-      fetchIntelligence();
-    });
+    let isMounted = true;
+    const loadInitial = async () => {
+      setIsLoading(true);
+      try {
+        fetchPrices();
+        const [, , rpcResult] = await Promise.all([
+          useServiceStore.getState().fetchMaterialPrices(),
+          useServiceStore.getState().fetchCategories(),
+          supabase.rpc('get_market_intelligence'),
+        ]);
+        if (isMounted && !rpcResult.error && rpcResult.data) {
+          setMarketData(formatMarketData(rpcResult.data));
+        }
+      } catch (err) {
+        console.error('Failed to fetch market intelligence:', err);
+      } finally {
+        if (isMounted) setIsLoading(false);
+      }
+    };
+
+    loadInitial();
 
     const channel = supabase.channel('public:rfqs-feed')
       .on(
@@ -89,6 +108,7 @@ export default function MarketIntelligenceHub() {
       .subscribe();
 
     return () => {
+      isMounted = false;
       supabase.removeChannel(channel);
     };
   }, []);
@@ -289,11 +309,11 @@ export default function MarketIntelligenceHub() {
       }`}>
         <AnimatePresence mode="wait">
           {activeTab === 'prices' && (
-            <MarketIntelPricesTab marketData={marketData} filteredTrends={filteredTrends} />
+            <MarketIntelPricesTab marketData={marketData} filteredTrends={filteredTrends} isLoading={isLoading} />
           )}
 
           {activeTab === 'trends' && (
-            <MarketIntelTrendsTab marketData={marketData} profile={profile} />
+            <MarketIntelTrendsTab marketData={marketData} profile={profile} isLoading={isLoading} />
           )}
         </AnimatePresence>
       </main>

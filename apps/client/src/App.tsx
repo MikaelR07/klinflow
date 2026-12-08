@@ -1,6 +1,6 @@
 import { useEffect, useState, useMemo, lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, Outlet, useNavigate } from 'react-router-dom';
-import { Home, CalendarPlus, Package, Brain, Gauge, MoreHorizontal, Plus, ShieldCheck, Handshake, CircleFadingPlus, Compass, Notebook, NotebookText } from 'lucide-react';
+import { Home, CalendarPlus, Package, Brain, Gauge, MoreHorizontal, Plus, ShieldCheck, Handshake, CircleFadingPlus, Compass, Notebook, NotebookText, LayoutGrid, BookText, Tag, CircleDollarSign, Wallet } from 'lucide-react';
 
 import { useAuthStore } from '@klinflow/core/stores/authStore';
 import { useThemeStore } from '@klinflow/core/stores/themeStore';
@@ -14,7 +14,6 @@ import { ROLES } from '@klinflow/constants';
 import Navbar from '@klinflow/ui/components/Navbar';
 import BottomNav from '@klinflow/ui/components/BottomNav';
 import ProtectedRoute from '@klinflow/ui/components/ProtectedRoute';
-import VoiceBookingModal from '@klinflow/ui/components/VoiceBookingModal';
 import NEMAReportModal from '@klinflow/ui/components/NEMAReportModal';
 import { LoadingScreen } from '@klinflow/ui/components/Loading';
 import PWAInstallModal from '@klinflow/ui/components/PWAInstallModal';
@@ -34,13 +33,34 @@ const HygeneXPage = lazy(() => import('./pages/shared/HygeneXPage'));
 const RFQDetailsPage = lazy(() => import('./pages/user/RFQDetailsPage'));
 const FulfillmentTrackingPage = lazy(() => import('./pages/user/FulfillmentTrackingPage'));
 const SubmittedQuoteDetailsPage = lazy(() => import('./pages/user/SubmittedQuoteDetailsPage'));
-const PublicCircularResume = lazy(() => import('./pages/public/PublicCircularResume'));
 
 // Auth Pages (Instant Load)
 import Welcome from './pages/auth/Welcome';
 import RoleSelection from './pages/auth/RoleSelection';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
+
+function SellNavIcon({ className = 'w-5 h-5' }: { className?: string }) {
+  return (
+    <span className={`relative inline-flex items-center justify-center ${className}`}>
+      <Tag className="w-5 h-5" />
+      <span className="absolute -bottom-0.5 -right-1 w-2.5 h-2.5 rounded-full bg-current flex items-center justify-center ring-[1.5px] ring-white dark:ring-slate-800">
+        <Plus className="w-2 h-2 text-white dark:text-slate-900 stroke-[3]" />
+      </span>
+    </span>
+  );
+}
+
+function OffersNavIcon({ className = 'w-5 h-5' }: { className?: string }) {
+  return (
+    <span className={`relative inline-flex items-center justify-center ${className}`}>
+      <BookText className="w-5 h-5" />
+      <span className="absolute -bottom-0.5 -right-1 w-2.5 h-2.5 rounded-full bg-white dark:bg-slate-800 flex items-center justify-center">
+        <CircleDollarSign className="w-2.5 h-2.5 stroke-[2.2]" />
+      </span>
+    </span>
+  );
+}
 
 function MobileLayout() {
   const profile = useAuthStore(s => s.profile);
@@ -60,8 +80,8 @@ function MobileLayout() {
 
   const sellerNav = [
     { path: '/', icon: Home, label: 'Home' },
-    { path: '/post-trade', icon: CircleFadingPlus, label: 'Sell' },
-    { path: '/my-trades', icon: Handshake, label: 'Offers' },
+    { path: '/post-trade', icon: SellNavIcon, label: 'Sell' },
+    { path: '/my-trades', icon: OffersNavIcon, label: 'Offers' },
     { path: '/settings', icon: MoreHorizontal, label: 'More' },
   ];
 
@@ -183,9 +203,6 @@ export default function App() {
           <Route path="/role-selection" element={isAuthenticated ? <Navigate to="/" replace /> : <RoleSelection />} />
           <Route path="/login" element={isAuthenticated ? <Navigate to="/" replace /> : <Login />} />
           <Route path="/register" element={isAuthenticated ? <Navigate to="/" replace /> : <Register />} />
-          
-          {/* Public Verification Route */}
-          <Route path="/verify/:id" element={<PublicCircularResume />} />
 
           <Route element={<ProtectedLayout />}>
             <Route path="/hygenex" element={<HygeneXPage />} />
@@ -206,7 +223,6 @@ export default function App() {
 
       {isAuthenticated && (
         <>
-          <VoiceBookingModal />
           <NEMAReportModal />
           <WeightVerificationModal />
 

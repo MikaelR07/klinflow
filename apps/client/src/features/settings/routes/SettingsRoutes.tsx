@@ -7,8 +7,6 @@ const NotificationsPage = lazy(() => import('../../../pages/settings/Notificatio
 const PrivacySecurityPage = lazy(() => import('../../../pages/settings/PrivacySecurityPage'));
 const SupportPage = lazy(() => import('../../../pages/settings/SupportPage'));
 const FeedbackPage = lazy(() => import('../../../pages/settings/FeedbackPage'));
-const SubscriptionPage = lazy(() => import('../../../pages/settings/SubscriptionPage'));
-const SubscriptionDetail = lazy(() => import('../../../pages/settings/SubscriptionDetail'));
 const GeneralSettingsPage = lazy(() => import('../../../pages/settings/GeneralSettingsPage'));
 const RequestVerificationPage = lazy(() => import('../../../pages/settings/RequestVerificationPage'));
 
@@ -18,8 +16,6 @@ export function getSettingsRoutes() {
       <Route index element={<SettingsMenu />} />
       <Route path="general" element={<GeneralSettingsPage />} />
       <Route path="profile" element={<ProfilePage />} />
-      <Route path="subscriptions" element={<SubscriptionPage />} />
-      <Route path="subscriptions/:tierId" element={<SubscriptionDetail />} />
       <Route path="notifications" element={<NotificationsPage />} />
       <Route path="privacy" element={<PrivacySecurityPage />} />
       <Route path="support" element={<SupportPage />} />

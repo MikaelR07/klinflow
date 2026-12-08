@@ -9,9 +9,10 @@ import type { MarketIntelCommodityTrend, MarketIntelData } from './marketIntel.t
 interface MarketIntelPricesTabProps {
   marketData: MarketIntelData;
   filteredTrends: MarketIntelCommodityTrend[];
+  isLoading?: boolean;
 }
 
-export default function MarketIntelPricesTab({ marketData, filteredTrends }: MarketIntelPricesTabProps) {
+export default function MarketIntelPricesTab({ marketData, filteredTrends, isLoading = false }: MarketIntelPricesTabProps) {
   return (
     <motion.div
       key="prices-view"
@@ -33,7 +34,7 @@ export default function MarketIntelPricesTab({ marketData, filteredTrends }: Mar
               <div className="min-w-0">
                 <p className="text-xs font-bold tracking-tight leading-none">Today's Market</p>
                 <p className="text-[10.5px] text-sky-100/80 font-medium mt-0.5 truncate">
-                  {filteredTrends.length} materials tracked
+                  {isLoading ? 'Syncing live market rates…' : `${filteredTrends.length} materials tracked`}
                 </p>
               </div>
             </div>
@@ -55,7 +56,33 @@ export default function MarketIntelPricesTab({ marketData, filteredTrends }: Mar
 
       {/* ── PRICE GRID ── */}
       <div className="flex flex-col space-y-1 pt-1">
-        {filteredTrends.length === 0 ? (
+        {isLoading ? (
+          <div className="space-y-1.5">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <motion.div
+                key={i}
+                animate={{ opacity: [0.45, 0.9, 0.45] }}
+                transition={{ duration: 1.4, repeat: Infinity, delay: i * 0.12, ease: 'easeInOut' }}
+                className="bg-white dark:bg-slate-800 rounded-xl p-3.5 border border-slate-100 dark:border-slate-700/50 flex items-center justify-between shadow-sm"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-700 shrink-0" />
+                  <div className="space-y-2">
+                    <div className="w-28 h-3.5 rounded bg-slate-200 dark:bg-slate-700" />
+                    <div className="w-36 h-2.5 rounded bg-slate-100 dark:bg-slate-700/60" />
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-14 h-6 rounded bg-slate-100 dark:bg-slate-700/60" />
+                  <div className="space-y-1.5 text-right">
+                    <div className="w-16 h-3.5 rounded bg-slate-200 dark:bg-slate-700 ml-auto" />
+                    <div className="w-10 h-2.5 rounded bg-emerald-500/20 ml-auto" />
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        ) : filteredTrends.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12 px-4 text-center bg-white dark:bg-slate-800 rounded-xl">
             <div className="w-12 h-12 rounded-full bg-slate-50 dark:bg-slate-900 flex items-center justify-center mb-3">
               <Search className="w-5 h-5 text-slate-400" />

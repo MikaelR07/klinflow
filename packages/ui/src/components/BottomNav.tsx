@@ -8,7 +8,7 @@ import { LucideIcon } from 'lucide-react';
 interface NavItem {
   path: string;
   label: string;
-  icon: LucideIcon;
+  icon: LucideIcon | React.ComponentType<{ className?: string }>;
   badge?: number;
   badgeColor?: string;
 }
