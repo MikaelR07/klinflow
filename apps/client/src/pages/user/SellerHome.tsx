@@ -532,15 +532,15 @@ export default function SellerHome() {
 
         {/* ── KLINFLOW BANNERS ── */}
         <motion.div variants={itemVariants} className="!mt-3">
-          <div className="flex overflow-x-auto pb-3 custom-scrollbar snap-x snap-mandatory">
+          <div className="flex overflow-x-auto pb-3 custom-scrollbar snap-x gap-2 snap-mandatory">
             {/* Banner 1 */}
-            <div className="shrink-0 w-full snap-start relative bg-gradient-to-r from-[#e7f5ed] to-[#c6eed5] dark:from-emerald-900/50 dark:to-emerald-800/50 rounded-[16px] overflow-hidden shadow-sm border border-blue-900/50 dark:border-blue-900/50 aspect-[2/0.55]">
+            <div className="shrink-0 w-full snap-start relative bg-gradient-to-r from-[#e7f5ed] to-[#c6eed5] dark:from-emerald-900/50 dark:to-emerald-800/50 rounded-[16px] overflow-hidden shadow-sm border border-slate-50 dark:border-blue-900/50 aspect-[2/0.55]">
               <img src="/vectors/ecoBanner2.webp" alt="Promo" className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
             </div>
 
             {/* Banner 2 */}
-            <div className="shrink-0 w-full snap-start relative rounded-[16px] overflow-hidden shadow-sm border border-slate-200/50 dark:border-slate-700/50 aspect-[2/0.55] bg-slate-900">
+            <div className="shrink-0 w-full snap-start relative rounded-[16px] overflow-hidden shadow-sm border border-slate-50 dark:border-slate-700/50 aspect-[2/0.55] bg-slate-900">
               <img src="/vectors/ecoBanner.webp" alt="Promo 2" className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
             </div>
