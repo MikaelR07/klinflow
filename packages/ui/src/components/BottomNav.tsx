@@ -15,11 +15,18 @@ interface NavItem {
 
 interface BottomNavProps {
   items: NavItem[];
+  floating?: boolean;
 }
 
-export default function BottomNav({ items }: BottomNavProps) {
+export default function BottomNav({ items, floating = false }: BottomNavProps) {
   return (
-    <nav className="shrink-0 z-50 bg-white/95 dark:bg-slate-800 border-t  border-slate-200/60 dark:border-slate-900/60 safe-bottom lg:hidden">
+    <nav
+      className={
+        floating
+          ? 'pointer-events-auto z-50 rounded-[1.75rem] bg-slate-50 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200/80 dark:border-slate-700/70 shadow-[0_12px_32px_-10px_rgba(15,23,42,0.22)] dark:shadow-[0_14px_34px_-10px_rgba(0,0,0,0.65)] lg:hidden'
+          : 'shrink-0 z-50 bg-slate-50 dark:bg-slate-800 border-t  border-slate-200/60 dark:border-slate-900/60 safe-bottom lg:hidden'
+      }
+    >
       <div className="flex items-center justify-around h-16 max-w-lg mx-auto px-2">
         {items.map((item) => (
           <NavLink
@@ -29,7 +36,7 @@ export default function BottomNav({ items }: BottomNavProps) {
             className={({ isActive }) =>
               `flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl min-w-[56px] ${isActive
                 ? 'text-primary font-semibold'
-                : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'
+                : 'text-slate-600 dark:text-slate-300 dark:hover:text-white'
               }`
             }
           >

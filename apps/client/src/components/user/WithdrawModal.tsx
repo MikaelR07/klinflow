@@ -143,7 +143,7 @@ export default function WithdrawModal({
         className="w-full max-w-lg min-h-[82dvh] max-h-[92dvh] overflow-y-auto bg-white dark:bg-slate-900 rounded-t-[2rem] shadow-2xl border-t border-x border-slate-100 dark:border-slate-800 pb-[calc(env(safe-area-inset-bottom,16px)+1.25rem)] animate-in slide-in-from-bottom duration-200 flex flex-col"
       >
         {view === 'form' && (
-          <div className="p-5 space-y-4 flex-1 flex flex-col">
+          <div className="p-4 space-y-4 flex-1 flex flex-col">
             {/* Drag Handle & Modal Header */}
             <div className="space-y-3">
               <div className="w-10 h-1 rounded-full bg-slate-200 dark:bg-slate-700 mx-auto" />
@@ -163,7 +163,7 @@ export default function WithdrawModal({
             </div>
 
             {/* Balance Hero Card */}
-            <div className="rounded-2xl bg-gradient-to-br from-[#1178ab] via-[#0d6491] to-[#085078] p-5 text-white relative overflow-hidden shadow-lg border border-sky-400/20">
+            <div className="rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-700 p-5 text-white relative overflow-hidden border border-sky-400/20">
               <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-xl pointer-events-none" />
               <div className="absolute -bottom-10 -left-10 w-28 h-28 rounded-full bg-emerald-400/15 blur-xl pointer-events-none" />
 

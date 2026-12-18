@@ -87,13 +87,13 @@ function MobileLayout() {
 
   return (
     <div className="flex flex-col min-h-[100dvh] max-w-lg mx-auto bg-white dark:bg-slate-800">
-      <div className="flex-1 pt-[calc(env(safe-area-inset-top,1.5rem)+1.5rem)] pb-[calc(env(safe-area-inset-bottom,0px)+6rem)] px-1">
+      <div className="flex-1 pt-[calc(env(safe-area-inset-top,1.5rem)+1.5rem)] pb-[calc(env(safe-area-inset-bottom,0px)+6.5rem)] px-1">
         <Suspense fallback={<LoadingScreen message="Getting things ready" />}>
           <Outlet />
         </Suspense>
       </div>
-      <div className="fixed bottom-0 left-0 right-0 z-[100] max-w-lg mx-auto pb-[env(safe-area-inset-bottom,0px)] bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border-t border-slate-100 dark:border-slate-800">
-        <BottomNav items={isSeller ? sellerNav : residentNav} />
+      <div className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] left-0 right-0 z-[100] max-w-lg mx-auto px-4 pointer-events-none">
+        <BottomNav items={isSeller ? sellerNav : residentNav} floating />
       </div>
     </div>
   );

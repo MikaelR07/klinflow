@@ -189,7 +189,7 @@ export default function UserHome() {
       </div>
 
       {/* ── TOP SECTION WITH BACKGROUND COLOR ── */}
-      <div className="bg-gradient-to-br from-primary to-emerald-600 text-white relative overflow-hidden rounded-b-[1rem] pb-7 pt-[calc(env(safe-area-inset-top,1.5rem)+6.5rem)] shadow-sm">
+      <div className="bg-gradient-to-br from-primary via emerald-600 to-emerald-700 text-white relative overflow-hidden rounded-b-[1rem] pb-7 pt-[calc(env(safe-area-inset-top,1.5rem)+6.5rem)] shadow-sm">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-[4.5rem] right-12 text-white/20 -rotate-12"
@@ -245,30 +245,12 @@ export default function UserHome() {
       {/* ── Page Content ── */}
       <div className="max-w-xl mx-auto px-2.5 pt-4 pb-5 space-y-6">
 
-          {/* ── KLINFLOW BANNERS ── */}
-        <motion.div variants={itemVariants} >
-          <div className="flex overflow-x-auto pb-3 custom-scrollbar snap-x snap-mandatory">
-            {/* Banner 1 */}
-            <div className="shrink-0 w-[96%] snap-start relative bg-gradient-to-r from-[#e7f5ed] to-[#c6eed5] dark:from-emerald-900/50 dark:to-emerald-800/50 rounded-[16px] overflow-hidden shadow-sm border border-emerald-200/50 dark:border-emerald-700/50 aspect-[3/1]">
-              <img src="/vectors/ecoBanner3.webp" alt="Promo" className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
-            </div>
 
-            {/* Banner 2 */}
-            <div className="shrink-0 w-[96%] snap-start relative rounded-[16px] overflow-hidden shadow-sm border border-slate-200/50 dark:border-slate-700/50 aspect-[3/1] bg-slate-900">
-              <img src="/vectors/eco.webp" alt="Promo 2" className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
-            </div>
-          </div>
-        </motion.div>
-
-
-
-         {/* ── DISCOVER HORIZONTAL CARD ── */}
+          {/* ── DISCOVER HORIZONTAL CARD ── */}
         <motion.div variants={itemVariants} initial="hidden" animate="visible" transition={{ delay: 0.1 }} className="!mt-1"  >
           <button
             onClick={() => navigate("/discovery")}
-            className="w-full text-left bg-slate-50 border border-slate-200 rounded-2xl p-4 shadow-sm hover:shadow-md transition-all active:scale-[0.99] group relative overflow-hidden"
+            className="w-full text-left bg-slate-50 border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all active:scale-[0.99] group relative overflow-hidden"
           >
             <div className="flex items-center justify-between gap-3 relative z-10">
               <div className="flex items-center gap-3.5">
@@ -276,7 +258,7 @@ export default function UserHome() {
                   <Compass className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-emerald-950 tracking-tight leading-snug">
+                  <h3 className="text-sm font-bold text-emerald-950 dark:text-emerald-950  tracking-tight leading-snug">
                     Discover Recycling Hubs
                   </h3>
                   <p className="text-[11px] font-medium text-emerald-950/80 mt-0.5 line-clamp-1">
@@ -290,50 +272,26 @@ export default function UserHome() {
             </div>
           </button>
         </motion.div>
+        
+        {/* ── KLINFLOW BANNERS ── */}
+        <motion.div variants={itemVariants} className="!mt-3" >
+          <div className="flex overflow-x-auto pb-3 custom-scrollbar gap-2 snap-x snap-mandatory">
+            {/* Banner 1 */}
+            <div className="shrink-0 w-[96%] snap-start relative bg-gradient-to-r from-[#e7f5ed] to-[#c6eed5] dark:from-emerald-900/50 dark:to-emerald-800/50 rounded-[16px] overflow-hidden shadow-sm border border-emerald-50 dark:border-emerald-700/50 aspect-[3/1]">
+              <img src="/vectors/ecoBanner3.webp" alt="Promo" className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
+            </div>
 
-
-         {/* ── COMMUNITY TOOLS ── */}
-        <motion.div variants={itemVariants} className="!mt-4">
-          <div className="flex items-center justify-between px-1.5 mb-2">
-            <h3 className="text-[12px] font-semibold text-slate-600 dark:text-white capitalize tracking-widest">Community Tools</h3>
-          </div>
-
-          <div className="grid grid-cols-2 gap-2 px-1.5">
-            {/* ── COMMUNITY COLLECTIONS ── */}
-            <button
-              onClick={() => navigate("/community-collections")}
-              className="bg-white dark:bg-slate-800 rounded-xl h-28 shadow-sm hover:shadow-md active:scale-[0.98] transition-all border border-slate-200 dark:border-slate-700 relative overflow-hidden group"
-            >
-              <img src="/vectors/community-collection2.webp" alt="Community Collections" className="absolute inset-0 w-full h-full object-cover object-left" />
-              
-            </button>
-
-            {/* ── MARKET PRICES ── */}
-            <button
-              onClick={() => navigate("/market-pulse")}
-              className="bg-gradient-to-br from-[#085078] to-[#003973] rounded-xl h-28 shadow-sm hover:shadow-md transition-all border border-[#003973] relative overflow-hidden group p-3 flex flex-col justify-end"
-            >
-              <div className="absolute top-3 right-2 bg-white/20 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                Live
-              </div>
-              <div className="flex flex-col items-start gap-2">
-                <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center backdrop-blur-sm shrink-0">
-                  <BarChart3 className="w-6 h-6 text-white" />
-                </div>
-                <div className="text-left">
-                  <h4 className="text-[13px] font-bold text-white leading-tight">Market Prices</h4>
-                  <p className="text-[10px] font-medium text-white/80 mt-0.5">View Live recyclables rates</p>
-                </div>
-              </div>
-              
-            </button>
+            {/* Banner 2 */}
+            <div className="shrink-0 w-[96%] snap-start relative rounded-[16px] overflow-hidden shadow-sm border border-emerald-50 dark:border-slate-800 aspect-[3/1] bg-slate-900">
+              <img src="/vectors/eco.webp" alt="Promo 2" className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
+            </div>
           </div>
         </motion.div>
-      
-        
 
         {/* ── CATALOG: E-COMMERCE SCROLL ── */}
-        <motion.div variants={itemVariants} initial="hidden" animate="visible" transition={{ delay: 0.2 }} className="space-y-2 !mt-4">
+        <motion.div variants={itemVariants} initial="hidden" animate="visible" transition={{ delay: 0.2 }} className="space-y-2 ">
           <div className="flex items-center justify-between px-1">
             <h3 className="text-[12px] font-semibold text-slate-600 dark:text-white capitalize tracking-widest">What Collectors Buy!</h3>
             {/* <button onClick={() => navigate("/discovery")} className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 capitalize tracking-widest hover:underline flex items-center">
@@ -391,7 +349,7 @@ export default function UserHome() {
                 <div
                   key={item.id}
                   onClick={() => navigate(`/materials/${identifier}`)}
-                  className="snap-start shrink-0 w-28 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200/70 dark:border-slate-700/60 overflow-hidden cursor-pointer active:scale-95 transition-transform"
+                  className="snap-start shrink-0 w-28 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200/70 dark:border-slate-700/60 overflow-hidden cursor-pointer active:scale-95 transition-transform"
                 >
                   <div className="h-16 w-full bg-slate-200/60 dark:bg-slate-800 overflow-hidden">
                     <img
@@ -417,13 +375,51 @@ export default function UserHome() {
           </div>
         </motion.div>
 
+         {/* ── COMMUNITY TOOLS ── */}
+        <motion.div variants={itemVariants} className="!mt-3">
+          <div className="flex items-center justify-between px-1.5 mb-2">
+            <h3 className="text-[12px] font-semibold text-slate-600 dark:text-white capitalize tracking-widest">Community Tools</h3>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 px-1.5">
+            {/* ── COMMUNITY COLLECTIONS ── */}
+            <button
+              onClick={() => navigate("/community-collections")}
+              className="bg-white dark:bg-slate-800 rounded-xl h-28 shadow-sm hover:shadow-md active:scale-[0.98] transition-all border border-slate-200 dark:border-slate-700 relative overflow-hidden group"
+            >
+              <img src="/vectors/community-collection2.webp" alt="Community Collections" className="absolute inset-0 w-full h-full object-cover object-left" />
+              
+            </button>
+
+            {/* ── MARKET PRICES ── */}
+            <button
+              onClick={() => navigate("/market-pulse")}
+              className="bg-gradient-to-br from-[#085078] to-[#003973] rounded-xl h-28 shadow-sm hover:shadow-md transition-all border border-[#003973] relative overflow-hidden group p-3 flex flex-col justify-end"
+            >
+              <div className="absolute top-3 right-2 bg-white/20 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                Live
+              </div>
+              <div className="flex flex-col items-start gap-2">
+                <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center backdrop-blur-sm shrink-0">
+                  <BarChart3 className="w-6 h-6 text-white" />
+                </div>
+                <div className="text-left">
+                  <h4 className="text-[13px] font-bold text-white leading-tight">Market Prices</h4>
+                  <p className="text-[10px] font-medium text-white/80 mt-0.5">View Live recyclables rates</p>
+                </div>
+              </div>
+              
+            </button>
+          </div>
+        </motion.div>
+
         {/* ── RESIDENT LEADERBOARD CARD ── */}
-        <motion.div variants={itemVariants} className="!mt-1 px-1.5">
+        <motion.div variants={itemVariants} className=" px-1.5">
           <div
             onClick={() => navigate('/leaderboard')}
-            className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-700  border border-emerald-600 p-4 flex items-center justify-between cursor-pointer hover:brightness-105 transition-all shadow-sm active:scale-[0.99]"
+            className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-700  border border-emerald-600 p-5 flex items-center justify-between cursor-pointer hover:brightness-105 transition-all "
           >
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-white shrink-0 shadow-sm group-hover:scale-105 transition-transform">
                 <Trophy className="w-7 h-7 text-white" />
               </div>
@@ -437,7 +433,7 @@ export default function UserHome() {
                   </span>
                 </div>
                 <p className="text-[11px] text-slate-200 font-medium mt-0.5">
-                  See leading green champions & community rankings
+                  See leading green champions & rankings
                 </p>
               </div>
             </div>

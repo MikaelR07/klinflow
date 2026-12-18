@@ -170,7 +170,7 @@ export default function ResidentWallet() {
     <div className="-mx-1 -mt-[calc(env(safe-area-inset-top,1.5rem)+1.5rem)] bg-[#f8fafc] dark:bg-slate-800 relative overflow-x-hidden min-h-screen font-sans pb-6">
 
       {/* ── FIXED TOP NAV ── */}
-      <div className={`fixed top-0 left-0 right-0 z-50 pt-[calc(env(safe-area-inset-top,1.5rem)+1rem)] pb-2.5 transition-all duration-300 bg-gradient-to-tr from-[#1178ab] to-[#085078]`}>
+      <div className={`fixed top-0 left-0 right-0 z-50 pt-[calc(env(safe-area-inset-top,1.5rem)+1rem)] pb-2.5 transition-all duration-300 bg-gradient-to-tr from-emerald-600 to-emerald-700`}>
         <div className="max-w-lg mx-auto px-4 flex items-center justify-between relative">
           {/* Left: Back Arrow */}
           <button
@@ -201,7 +201,7 @@ export default function ResidentWallet() {
       </div>
 
       {/* ── TOP SECTION WITH BACKGROUND COLOR ── */}
-      <div className="bg-gradient-to-br from-[#1178ab] to-[#085078] text-white relative overflow-hidden rounded-b-[1.25rem] pb-6 pt-[calc(env(safe-area-inset-top,1.5rem)+7.5rem)] shadow-sm">
+      <div className="bg-gradient-to-br from-emerald-600 to-emerald-700 text-white relative overflow-hidden rounded-b-[1.25rem] pb-6 pt-[calc(env(safe-area-inset-top,1.5rem)+7.5rem)]">
         
 
         <div className="relative z-10 max-w-lg mx-auto px-4">

@@ -416,7 +416,7 @@ export default function SellerHome() {
       </div>
 
       {/* ── TOP SECTION WITH BACKGROUND COLOR ── */}
-      <div className="bg-gradient-to-br from-emerald-600 to-emerald-700 text-white relative overflow-hidden rounded-b-[1rem] pb-7 pt-[calc(env(safe-area-inset-top,1.5rem)+6.5rem)] shadow-sm">
+      <div className="bg-gradient-to-br from-primary via emerald-600 to-emerald-700 text-white relative overflow-hidden rounded-b-[1rem] pb-7 pt-[calc(env(safe-area-inset-top,1.5rem)+6.5rem)] shadow-sm">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-[4.5rem] right-14 text-white/20 -rotate-12"
@@ -484,8 +484,8 @@ export default function SellerHome() {
                   label: 'Sell',
                   icon: (
                     <div className="relative flex items-center justify-center">
-                      <Tag className="w-7 h-7 text-emerald-700 dark:text-emerald-400" />
-                      <span className="absolute -bottom-1 -right-1.5 w-3.5 h-3.5 rounded-full bg-emerald-700 dark:bg-emerald-400 text-white dark:text-slate-950 flex items-center justify-center ring-2 ring-emerald-50 dark:ring-slate-900">
+                      <Tag className="w-7 h-7 text-slate-700 dark:text-emerald-400" />
+                      <span className="absolute -bottom-1 -right-1.5 w-3.5 h-3.5 rounded-full bg-slate-700 dark:bg-emerald-400 text-white dark:text-slate-950 flex items-center justify-center ring-2 ring-emerald-50 dark:ring-slate-900">
                         <Plus className="w-2.5 h-2.5 stroke-[3]" />
                       </span>
                     </div>
@@ -493,14 +493,14 @@ export default function SellerHome() {
                   route: '/post-trade',
                   color: 'bg-emerald-50 dark:bg-emerald-950/60',
                 },
-                { label: 'Listings', icon: <Package className="w-7 h-7 text-emerald-700 dark:text-emerald-400" />, route: '/inventory', color: 'bg-emerald-50 dark:bg-emerald-950/60' },
+                { label: 'Listings', icon: <Package className="w-7 h-7 text-slate-700 dark:text-emerald-400" />, route: '/inventory', color: 'bg-emerald-50 dark:bg-emerald-950/60' },
                 {
                   label: 'Offers',
                   icon: (
                     <div className="relative flex items-center justify-center">
-                      <BookText className="w-7 h-7 text-emerald-700 dark:text-emerald-400" />
+                      <BookText className="w-7 h-7 text-slate-700 dark:text-emerald-400" />
                       <span className="absolute -bottom-1 -right-1.5 w-3.5 h-3.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center">
-                        <CircleDollarSign className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 stroke-[2.2]" />
+                        <CircleDollarSign className="w-3.5 h-3.5 text-slate-700 dark:text-emerald-400 stroke-[2.2]" />
                       </span>
                     </div>
                   ),
@@ -548,75 +548,8 @@ export default function SellerHome() {
         </motion.div>
 
         
-
-        {/* ── SELLER LEADERBOARD CARD ── */}
-        <motion.div variants={itemVariants} className="!mt-3">
-          <div
-            onClick={() => navigate('/leaderboard')}
-            className="group relative overflow-hidden rounded-2xl bg-[#1178ab]  border border-[#1178ab] p-4 flex items-center justify-between "
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white/20  flex items-center justify-center text-white  shrink-0 transition-transform">
-                <Trophy className="w-6 h-6" />
-              </div>
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[12px] font-bold text-lime-400 dark:text-white leading-tight">
-                    Merchant Leaderboard
-                  </span>
-                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-slate-500/10 text-white dark:text-emerald-300 tracking-wider uppercase">
-                    Rankings
-                  </span>
-                </div>
-                <p className="text-[11px] text-slate-200 dark:text-slate-400 font-medium mt-0.5">
-                  View top sellers & weekly performance standings
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-0.5 text-slate-400 group-hover:text-slate-700 dark:group-hover:text-white transition-colors shrink-0">
-              <span className="text-[11px] font-semibold text-white hidden sm:inline">View</span>
-              <ChevronRight className="w-4 h-4 text-white" />
-            </div>
-          </div>
-        </motion.div>
-        
-
-        {/* ── BUSINESS TOOLS ── */}
-        <div className="!mt-4">
-          <div className="flex items-center justify-between px-1.5 mb-2">
-            <h3 className="text-[12px] font-semibold text-slate-600 dark:text-white capitalize tracking-widest">Business Tools</h3>
-          </div>
-
-          <div className="grid grid-cols-2 gap-2 px-1.5">
-            {/* ── CONTRACTS ── */}
-            <button
-              onClick={() => navigate("/group-rfqs")}
-              className="bg-white dark:bg-slate-800 rounded-xl h-28 shadow-sm hover:shadow-md active:scale-[0.98] transition-all border border-slate-200 dark:border-slate-700 relative overflow-hidden group"
-            >
-              <img src="/vectors/contracts.webp" alt="Contracts" className="absolute inset-0 w-full h-full object-cover object-left scale-110" />
-              <div className="absolute bottom-2 right-2 bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md">
-                {activeContractsCount} active
-              </div>
-            </button>
-
-            {/* ── MARKET PRICES ── */}
-            <button
-              onClick={() => navigate("/market-pulse")}
-              className="bg-white dark:bg-slate-800 rounded-xl h-28 shadow-sm hover:shadow-md active:scale-[0.98] transition-all border border-slate-200 dark:border-slate-700 relative overflow-hidden group"
-            >
-              <img src="/vectors/prices.webp" alt="Market Prices" className="absolute inset-0 w-full h-full object-cover object-left scale-110" />
-              <div className="absolute bottom-2 right-2 bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md">
-                Live
-              </div>
-            </button>
-          </div>
-        </div>
-
-        
-
-
         {/* ── CATALOG: E-COMMERCE SCROLL ── */}
-        <motion.div variants={itemVariants} className="space-y-2 !mt-4">
+        <motion.div variants={itemVariants} className="space-y-2 !mt-3 ">
           <div className="flex items-center justify-between px-1">
             <h3 className="text-[12px] font-semibold text-slate-600 dark:text-white capitalize tracking-widest">What Collectors Buy!</h3>
 
@@ -695,6 +628,68 @@ export default function SellerHome() {
                 </div>
               );
             })}
+          </div>
+        </motion.div>
+
+        {/* ── BUSINESS TOOLS ── */}
+        <div className='!mt-2' >
+          <div className="flex items-center justify-between px-1.5 mb-2">
+            <h3 className="text-[12px] font-semibold text-slate-600 dark:text-white capitalize tracking-widest">Business Tools</h3>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 px-1.5">
+            {/* ── CONTRACTS ── */}
+            <button
+              onClick={() => navigate("/group-rfqs")}
+              className="bg-white dark:bg-slate-800 rounded-xl h-28 shadow-sm hover:shadow-md active:scale-[0.98] transition-all border border-slate-200 dark:border-slate-700 relative overflow-hidden group"
+            >
+              <img src="/vectors/contracts.webp" alt="Contracts" className="absolute inset-0 w-full h-full object-cover object-left scale-110" />
+              <div className="absolute bottom-2 right-2 bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md">
+                {activeContractsCount} active
+              </div>
+            </button>
+
+            {/* ── MARKET PRICES ── */}
+            <button
+              onClick={() => navigate("/market-pulse")}
+              className="bg-white dark:bg-slate-800 rounded-xl h-28 shadow-sm hover:shadow-md active:scale-[0.98] transition-all border border-slate-200 dark:border-slate-700 relative overflow-hidden group"
+            >
+              <img src="/vectors/prices.webp" alt="Market Prices" className="absolute inset-0 w-full h-full object-cover object-left scale-110" />
+              <div className="absolute bottom-2 right-2 bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md">
+                Live
+              </div>
+            </button>
+          </div>
+        </div>
+
+        {/* ── SELLER LEADERBOARD CARD ── */}
+        <motion.div variants={itemVariants} className="!mt-4">
+          <div
+            onClick={() => navigate('/leaderboard')}
+            className="group relative overflow-hidden rounded-2xl bg-[#1178ab]  border border-[#1178ab] p-4 flex items-center justify-between "
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-white/20  flex items-center justify-center text-white  shrink-0 transition-transform">
+                <Trophy className="w-6 h-6" />
+              </div>
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-sm font-bold text-lime-400 dark:text-white leading-tight">
+                    Merchant Leaderboard
+                  </span>
+                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-slate-500/10 text-white dark:text-emerald-300 tracking-wider uppercase">
+                    Rankings
+                  </span>
+                </div>
+                <p className="text-[11px] text-slate-200 dark:text-slate-300 font-medium mt-0.5">
+                  View top sellers & weekly performance standings
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-0.5 text-slate-400 group-hover:text-slate-700 dark:group-hover:text-white transition-colors shrink-0">
+              <span className="text-[11px] font-semibold text-white hidden sm:inline">View</span>
+              <ChevronRight className="w-4 h-4 text-white" />
+            </div>
           </div>
         </motion.div>
 
