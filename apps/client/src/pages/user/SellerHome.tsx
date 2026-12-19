@@ -377,10 +377,10 @@ export default function SellerHome() {
       <PushNotificationModal isOpen={showPushPrompt} onClose={handleDismissPush} />
 
       {/* ── TOP NAV (FIXED) ── */}
-      <div className={`fixed top-0 left-0 right-0 z-50 pt-[calc(env(safe-area-inset-top,1.5rem)+1rem)] pb-2.5 transition-all duration-300 ${isScrolled ? 'bg-white/95 dark:bg-slate-800/95 backdrop-blur-md shadow-md border-b border-slate-200 dark:border-slate-700' : 'bg-transparent'}`}>
+      <div className={`fixed top-0 left-0 right-0 z-50 pt-[calc(env(safe-area-inset-top,1.5rem)+1rem)] pb-2.5 transition-all duration-300 ${isScrolled ? 'bg-white/95 dark:bg-slate-800/95 backdrop-blur-md shadow-md border-b border-slate-200 dark:border-slate-700' : 'bg-slate-50 dark:bg-slate-800'}`}>
         <div className="max-w-xl mx-auto px-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className={`w-11 h-11 rounded-full backdrop-blur-md p-[2px] shadow-sm border ${isScrolled ? 'bg-white/20 border-slate-200 dark:border-slate-600' : 'bg-white/20 border-white/30'}`}>
+            <div className="w-11 h-11 rounded-full bg-white/20 backdrop-blur-md p-[2px] shadow-sm border border-slate-200 dark:border-slate-600">
               <div className="w-full h-full rounded-full bg-emerald-800 flex items-center justify-center overflow-hidden">
                 {profile?.avatarUrl ? (
                   <OptimizedImage src={getThumbnailUrl(profile.avatarUrl, { width: 100 })} className="w-full h-full object-cover" wrapperClassName="w-full h-full" />
@@ -390,11 +390,11 @@ export default function SellerHome() {
               </div>
             </div>
             <div>
-              <h1 className={`text-[17px] font-bold tracking-wide leading-none transition-colors ${isScrolled ? 'text-slate-700 dark:text-white' : 'text-white'}`}>
+              <h1 className="text-[17px] font-bold text-slate-700 dark:text-white tracking-wide leading-none">
                 Hello, {(profile?.fullName || profile?.name || 'Merchant').split(' ')[0]}!👋
               </h1>
-              <div className={`flex items-center gap-1.5 mt-1 text-[10px] font-semibold capitalize tracking-wider backdrop-blur-sm px-2.5 py-0.5 rounded-full border w-fit transition-colors ${isScrolled ? 'text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 border-slate-200 dark:border-slate-600' : 'text-white/90 bg-white/15 border-white/20'}`}>
-                <MapPin className={`w-3 h-3 ${status === 'tracking' ? (isScrolled ? 'animate-pulse text-emerald-500' : 'animate-pulse text-emerald-200') : ''}`} />
+              <div className="flex items-center gap-1.5 mt-1 text-[10px] text-slate-600 dark:text-slate-300 font-semibold capitalize tracking-wider bg-slate-100 dark:bg-slate-700/50 backdrop-blur-sm px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-600 w-fit">
+                <MapPin className={`w-3 h-3 ${status === 'tracking' ? 'animate-pulse text-emerald-500' : ''}`} />
                 {status === 'tracking' ? (liveAddress || "Live GPS") : (status === 'stale' && liveAddress ? ("⏳ " + liveAddress) : (profile?.location?.estate || profile?.estate || "Location not set"))}
               </div>
             </div>
@@ -402,9 +402,9 @@ export default function SellerHome() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => navigate('/notifications')}
-              className={`relative w-11 h-11 shrink-0 rounded-2xl backdrop-blur-sm border flex items-center justify-center shadow-sm transition-all active:scale-95 group ${isScrolled ? 'bg-slate-100 dark:bg-slate-700/50 border-slate-200 dark:border-slate-600 hover:bg-slate-200 dark:hover:bg-slate-600' : 'bg-white/15 border-white/20 hover:bg-white/25'}`}
+              className="relative w-11 h-11 shrink-0 rounded-2xl bg-slate-100 dark:bg-slate-700/50 backdrop-blur-sm border border-slate-200 dark:border-slate-600 flex items-center justify-center shadow-sm hover:bg-slate-200 dark:hover:bg-slate-600 transition-all active:scale-95 group"
             >
-              <Bell className={`w-5 h-5 group-hover:animate-swing ${isScrolled ? 'text-slate-900 dark:text-slate-300' : 'text-white'}`} />
+              <Bell className="w-5 h-5 text-slate-900 dark:text-slate-300 group-hover:animate-swing" />
               {Number(unreadCount) > 0 && (
                 <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-red-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center ring-2 ring-white dark:ring-slate-800 shadow-md animate-in zoom-in">
                   {unreadCount}
@@ -415,123 +415,117 @@ export default function SellerHome() {
         </div>
       </div>
 
-      {/* ── TOP SECTION WITH BACKGROUND COLOR ── */}
-      <div className="bg-gradient-to-br from-primary via emerald-600 to-emerald-700 text-white relative overflow-hidden rounded-b-[1rem] pb-7 pt-[calc(env(safe-area-inset-top,1.5rem)+6.5rem)] shadow-sm">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-[4.5rem] right-14 text-white/20 -rotate-12"
-          style={{
-            maskImage: 'linear-gradient(to bottom left, rgba(0,0,0,0.9) 10%, transparent 78%)',
-            WebkitMaskImage: 'linear-gradient(to bottom left, rgba(0,0,0,0.9) 10%, transparent 78%)',
-          }}
-        >
-          <Sparkles className="w-24 h-24 stroke-[1.5]" />
-        </div>
+      {/* ── Page Content ── */}
+      <div className="max-w-xl mx-auto px-2.5 pt-[calc(env(safe-area-inset-top,1.5rem)+5.5rem)] pb-5 space-y-6">
 
-        <div className="relative z-10 max-w-xl mx-auto px-5 flex flex-col gap-3">
-          <div className="flex items-center justify-between gap-3">
-            <div onClick={() => navigate('/seller-wallet')} className="cursor-pointer group/bal w-fit">
-              <p className="text-[10px] font-bold text-emerald-100 uppercase tracking-widest mb-1 flex items-center gap-1 group-hover/bal:text-white transition-colors">
-                Available Balance
-              </p>
-              <div className="flex items-baseline gap-1">
-                <span className="text-xl font-bold text-emerald-100">Ksh</span>
-                <h2 className="text-3xl font-bold text-white tracking-tighter leading-none">
-                  {Number(cashBalance).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                </h2>
+        {/* ── ECO-REWARDS HERO CARD (MERCHANT REVENUE) ── */}
+        <div className="relative group overflow-hidden rounded-[24px] bg-gradient-to-br from-primary via-emerald-600 to-emerald-700 border border-emerald-500/50 text-white p-4 shadow-sm">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-2 right-10 text-white/20 -rotate-12"
+            style={{
+              maskImage: 'linear-gradient(to bottom left, rgba(0,0,0,0.9) 10%, transparent 78%)',
+              WebkitMaskImage: 'linear-gradient(to bottom left, rgba(0,0,0,0.9) 10%, transparent 78%)',
+            }}
+          >
+            <Sparkles className="w-20 h-20 stroke-[1.5]" />
+          </div>
+
+          <div className="relative z-10 flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-3">
+              <div onClick={() => navigate('/seller-wallet')} className="cursor-pointer group/bal w-fit">
+                <p className="text-[10px] font-bold text-emerald-100 uppercase tracking-widest mb-1 flex items-center gap-1 group-hover/bal:text-white transition-colors">
+                  Available Balance
+                </p>
+                <div className="flex items-baseline gap-1">
+                  <span className="text-xl font-bold text-emerald-100">Ksh</span>
+                  <h2 className="text-3xl font-bold text-white tracking-tighter leading-none">
+                    {Number(cashBalance).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  </h2>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => navigate('/seller-wallet')}
+                className="bg-amber-400 border border-amber-400 text-emerald-950 px-5 py-3 rounded-2xl text-sm font-bold tracking-wider flex items-center gap-1.5 transition-all active:scale-95 shrink-0"
+              >
+                <Wallet className="w-4 h-4" />
+                Wallet
+              </button>
+            </div>
+
+            <div className="flex items-center gap-1.5 pt-3 border-t border-white/15">
+              <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
+                <span className="text-base font-bold text-white">{totalDeals}</span>
+                <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Handshake className="w-3 h-3 text-emerald-100" /> Active Trades</span>
+              </div>
+              <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
+                <span className="text-base font-bold text-white">{totalSoldKg}</span>
+                <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Scale className="w-3 h-3 text-emerald-100" /> KG Sold</span>
+              </div>
+              <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
+                <span className="text-base font-bold text-white">{gfpBalance.toLocaleString()}</span>
+                <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Sparkles className="w-3 h-3 shrink-0 text-emerald-100" /> Green Points</span>
               </div>
             </div>
+          </div>
+        </div>
+        
+        {/* ── QUICK ACTIONS ── */}
+        <motion.div variants={itemVariants} className="space-y-2 !mt-4">
+          <div className="flex items-center justify-between px-1.5">
+            <h3 className="text-[12px] font-semibold text-slate-600 dark:text-white capitalize tracking-widest">
+              Quick Actions
+            </h3>
+          </div>
+          <div className="grid grid-cols-2 gap-2 px-1.5">
+            <button
+              type="button"
+              onClick={() => navigate('/post-trade')}
+              className="relative overflow-hidden w-full h-full text-left bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/60 rounded-2xl px-3.5 py-4 shadow-xs hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all active:scale-[0.98] flex items-center justify-between gap-2 group"
+            >
+              <span aria-hidden="true" className="pointer-events-none absolute -top-5 -right-5 w-16 h-16 rounded-full bg-emerald-400/20 blur-md" />
+              <span aria-hidden="true" className="pointer-events-none absolute -bottom-5 -left-5 w-14 h-14 rounded-full bg-lime-400/20 blur-md" />
+              <div className="relative z-10 flex items-center gap-2.5 min-w-0">
+                <div className="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-700 dark:text-emerald-400 group-hover:scale-105 transition-transform">
+                  <div className="relative flex items-center justify-center">
+                    <Tag className="w-7 h-7 text-emerald-700 dark:text-emerald-400" />
+                    <span className="absolute -bottom-1 -right-1.5 w-3.5 h-3.5 rounded-full bg-emerald-700 dark:bg-emerald-400 text-white dark:text-slate-950 flex items-center justify-center ring-2 ring-emerald-50 dark:ring-slate-900">
+                      <Plus className="w-2.5 h-2.5 stroke-[3]" />
+                    </span>
+                  </div>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[12.5px] font-bold text-emerald-700 dark:text-white leading-snug">Sell Materials</p>
+                </div>
+              </div>
+              <ArrowRight className="relative z-10 w-4 h-4 text-emerald-800 dark:text-emerald-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+            </button>
 
             <button
               type="button"
-              onClick={() => navigate('/seller-wallet')}
-              className="bg-amber-400  border border-amber-400 text-emerald-950 px-5 py-3 rounded-2xl text-sm font-bold tracking-wider flex items-center gap-1.5 transition-all active:scale-95 shrink-0"
+              onClick={() => navigate('/inventory')}
+              className="relative overflow-hidden w-full h-full text-left bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/60 rounded-2xl px-3.5 py-4 shadow-xs hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all active:scale-[0.98] flex items-center justify-between gap-2 group"
             >
-              <Wallet className="w-4 h-4" />
-              Wallet
+              <span aria-hidden="true" className="pointer-events-none absolute -top-5 -right-5 w-16 h-16 rounded-full bg-emerald-500/25 blur-md" />
+              <span aria-hidden="true" className="pointer-events-none absolute -bottom-5 -left-5 w-14 h-14 rounded-full bg-amber-400/20 blur-md" />
+              <div className="relative z-10 flex items-center gap-2.5 min-w-0">
+                <div className="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-700 dark:text-emerald-400 group-hover:scale-105 transition-transform">
+                  <Package className="w-7 h-7 text-emerald-700 dark:text-emerald-400" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[12.5px] font-bold text-emerald-700 dark:text-white leading-snug">View Listings</p>
+                </div>
+              </div>
+              <ArrowRight className="relative z-10 w-4 h-4 text-emerald-800 dark:text-emerald-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
             </button>
-          </div>
-
-          <div className="flex items-center gap-1.5 pt-3 border-t border-white/15">
-            <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
-              <span className="text-base font-bold text-white">{totalDeals}</span>
-              <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Handshake className="w-3 h-3 text-emerald-100" /> Active Trades</span>
-            </div>
-            <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
-              <span className="text-base font-bold text-white">{totalSoldKg}</span>
-              <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Scale className="w-3 h-3 text-emerald-100" /> KG Sold</span>
-            </div>
-            <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
-              <span className="text-base font-bold text-white">{gfpBalance.toLocaleString()}</span>
-              <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Sparkles className="w-3 h-3 shrink-0 text-emerald-100" /> Green Points</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ── Page Content ── */}
-      <div className="max-w-xl mx-auto px-2.5 pt-4 pb-5 space-y-6">
-        
-        {/* ── QUICK ACTIONS ── */}
-        <motion.div variants={itemVariants} >
-          <div className="space-y-2">
-            <h3 className="text-[12px] font-semibold text-slate-600 dark:text-white capitalize tracking-widest px-1">
-              Quick Actions
-            </h3>
-            <div className="grid grid-cols-3 gap-1.5">
-              {[
-                {
-                  label: 'Sell',
-                  icon: (
-                    <div className="relative flex items-center justify-center">
-                      <Tag className="w-7 h-7 text-slate-700 dark:text-emerald-400" />
-                      <span className="absolute -bottom-1 -right-1.5 w-3.5 h-3.5 rounded-full bg-slate-700 dark:bg-emerald-400 text-white dark:text-slate-950 flex items-center justify-center ring-2 ring-emerald-50 dark:ring-slate-900">
-                        <Plus className="w-2.5 h-2.5 stroke-[3]" />
-                      </span>
-                    </div>
-                  ),
-                  route: '/post-trade',
-                  color: 'bg-emerald-50 dark:bg-emerald-950/60',
-                },
-                { label: 'Listings', icon: <Package className="w-7 h-7 text-slate-700 dark:text-emerald-400" />, route: '/inventory', color: 'bg-emerald-50 dark:bg-emerald-950/60' },
-                {
-                  label: 'Offers',
-                  icon: (
-                    <div className="relative flex items-center justify-center">
-                      <BookText className="w-7 h-7 text-slate-700 dark:text-emerald-400" />
-                      <span className="absolute -bottom-1 -right-1.5 w-3.5 h-3.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center">
-                        <CircleDollarSign className="w-3.5 h-3.5 text-slate-700 dark:text-emerald-400 stroke-[2.2]" />
-                      </span>
-                    </div>
-                  ),
-                  route: '/my-trades',
-                  color: 'bg-emerald-50 dark:bg-emerald-950/60',
-                  badge: receivedOffers.filter((o: any) => o.status === 'pending').length,
-                },
-              ].map((service) => (
-                <button
-                  key={service.label}
-                  type="button"
-                  onClick={() => navigate(service.route)}
-                  className="bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/50 rounded-2xl p-2 flex flex-col items-center justify-center gap-1 shadow-sm group"
-                >
-                  <div className={`relative w-11 h-11 rounded-xl flex items-center justify-center ${service.color} group-hover:scale-110 transition-transform`}>
-                    {service.badge && service.badge > 0 ? (
-                      <div className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center shadow-sm z-10">
-                        <span className="text-[10px] font-semibold text-white">{service.badge}</span>
-                      </div>
-                    ) : null}
-                    {service.icon}
-                  </div>
-                  <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300 capitalize tracking-wider">{service.label}</span>
-                </button>
-              ))}
-            </div>
           </div>
         </motion.div>
 
-        {/* ── KLINFLOW BANNERS ── */}
-        <motion.div variants={itemVariants} className="!mt-3">
+
+         {/* ── KLINFLOW BANNERS ── */}
+        <motion.div variants={itemVariants} className="!mt-4" >
           <div className="flex overflow-x-auto pb-3 custom-scrollbar snap-x gap-2 snap-mandatory">
             {/* Banner 1 */}
             <div className="shrink-0 w-full snap-start relative bg-gradient-to-r from-[#e7f5ed] to-[#c6eed5] dark:from-emerald-900/50 dark:to-emerald-800/50 rounded-[16px] overflow-hidden shadow-sm border border-slate-50 dark:border-blue-900/50 aspect-[2/0.55]">
@@ -548,8 +542,41 @@ export default function SellerHome() {
         </motion.div>
 
         
+
+         {/* ── BUSINESS TOOLS ── */}
+        <div className='!mt-3' >
+          <div className="flex items-center justify-between px-1.5 mb-2">
+            <h3 className="text-[12px] font-semibold text-slate-600 dark:text-white capitalize tracking-widest">Business Tools</h3>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 px-1.5">
+
+             {/* ── CONTRACTS ── */}
+            <button
+              onClick={() => navigate("/group-rfqs")}
+              className="bg-white dark:bg-slate-800 rounded-xl h-28 shadow-sm hover:shadow-md active:scale-[0.98] transition-all border border-slate-200 dark:border-slate-700 relative overflow-hidden group"
+            >
+              <img src="/vectors/contracts.webp" alt="Contracts" className="absolute inset-0 w-full h-full object-cover object-left scale-110" />
+              <div className="absolute bottom-2 right-2 bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md">
+                {activeContractsCount} active
+              </div>
+            </button>
+            
+            {/* ── MARKET PRICES ── */}
+            <button
+              onClick={() => navigate("/market-pulse")}
+              className="bg-white dark:bg-slate-800 rounded-xl h-28 shadow-sm hover:shadow-md active:scale-[0.98] transition-all border border-slate-200 dark:border-slate-700 relative overflow-hidden group"
+            >
+              <img src="/vectors/prices2.webp" alt="Market Prices" className="absolute inset-0 w-full h-full object-cover object-left scale-110" />
+              <div className="absolute bottom-2 right-2 bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md">
+                Live
+              </div>
+            </button>
+          </div>
+        </div>
+ 
         {/* ── CATALOG: E-COMMERCE SCROLL ── */}
-        <motion.div variants={itemVariants} className="space-y-2 !mt-3 ">
+        <motion.div variants={itemVariants} className="space-y-2 ">
           <div className="flex items-center justify-between px-1">
             <h3 className="text-[12px] font-semibold text-slate-600 dark:text-white capitalize tracking-widest">What Collectors Buy!</h3>
 
@@ -631,36 +658,7 @@ export default function SellerHome() {
           </div>
         </motion.div>
 
-        {/* ── BUSINESS TOOLS ── */}
-        <div className='!mt-2' >
-          <div className="flex items-center justify-between px-1.5 mb-2">
-            <h3 className="text-[12px] font-semibold text-slate-600 dark:text-white capitalize tracking-widest">Business Tools</h3>
-          </div>
-
-          <div className="grid grid-cols-2 gap-2 px-1.5">
-            {/* ── CONTRACTS ── */}
-            <button
-              onClick={() => navigate("/group-rfqs")}
-              className="bg-white dark:bg-slate-800 rounded-xl h-28 shadow-sm hover:shadow-md active:scale-[0.98] transition-all border border-slate-200 dark:border-slate-700 relative overflow-hidden group"
-            >
-              <img src="/vectors/contracts.webp" alt="Contracts" className="absolute inset-0 w-full h-full object-cover object-left scale-110" />
-              <div className="absolute bottom-2 right-2 bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md">
-                {activeContractsCount} active
-              </div>
-            </button>
-
-            {/* ── MARKET PRICES ── */}
-            <button
-              onClick={() => navigate("/market-pulse")}
-              className="bg-white dark:bg-slate-800 rounded-xl h-28 shadow-sm hover:shadow-md active:scale-[0.98] transition-all border border-slate-200 dark:border-slate-700 relative overflow-hidden group"
-            >
-              <img src="/vectors/prices.webp" alt="Market Prices" className="absolute inset-0 w-full h-full object-cover object-left scale-110" />
-              <div className="absolute bottom-2 right-2 bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md">
-                Live
-              </div>
-            </button>
-          </div>
-        </div>
+       
 
         {/* ── SELLER LEADERBOARD CARD ── */}
         <motion.div variants={itemVariants} className="!mt-4">

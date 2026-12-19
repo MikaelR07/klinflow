@@ -8,13 +8,14 @@ import {
   Bell, MapPin, Wallet, Truck, Recycle, TrendingUp, ChevronRight,
   Sparkles, BrainCircuit, Leaf, Users, BarChart3Icon, Search, Package,
   Info, DollarSign, Calendar, Clock, Star, ShieldCheck, ArrowRight,
-  BarChart3,
   BarChart,
   RecycleIcon,
   ChevronDownCircle,
   CalendarPlus,
   Trophy,
-  Compass
+  Compass,
+  ArrowBigRight,
+  CalendarPlus2
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useBookingStore } from "@klinflow/core/stores/bookingStore";
@@ -148,10 +149,10 @@ export default function UserHome() {
       <PushNotificationModal isOpen={showPushPrompt} onClose={() => setShowPushPrompt(false)} />
 
       {/* ── TOP NAV (FIXED) ── */}
-      <div className={`fixed top-0 left-0 right-0 z-50 pt-[calc(env(safe-area-inset-top,1.5rem)+1rem)] pb-2.5 transition-all duration-300 ${isScrolled ? 'bg-white/95 dark:bg-slate-800/95 backdrop-blur-md shadow-md border-b border-slate-200 dark:border-slate-700' : 'bg-transparent'}`}>
+      <div className={`fixed top-0 left-0 right-0 z-50 pt-[calc(env(safe-area-inset-top,1.5rem)+1rem)] pb-2.5 transition-all duration-300 ${isScrolled ? 'bg-white/95 dark:bg-slate-800/95 backdrop-blur-md shadow-md border-b border-slate-200 dark:border-slate-700' : 'bg-slate-50 dark:bg-slate-800'}`}>
         <div className="max-w-xl mx-auto px-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className={`w-11 h-11 rounded-full backdrop-blur-md p-[2px] shadow-sm border ${isScrolled ? 'bg-white/20 border-slate-200 dark:border-slate-600' : 'bg-white/20 border-white/30'}`}>
+            <div className="w-11 h-11 rounded-full bg-white/20 backdrop-blur-md p-[2px] shadow-sm border border-slate-200 dark:border-slate-600">
               <div className="w-full h-full rounded-full bg-emerald-800 flex items-center justify-center overflow-hidden">
                 {profile?.avatarUrl ? (
                   <img src={getThumbnailUrl(profile.avatarUrl, { width: 100 })} className="w-full h-full object-cover" alt="Profile" />
@@ -161,11 +162,11 @@ export default function UserHome() {
               </div>
             </div>
             <div>
-              <h1 className={`text-[17px] font-bold tracking-wide leading-none transition-colors ${isScrolled ? 'text-slate-700 dark:text-white' : 'text-white'}`}>
+              <h1 className="text-[17px] font-bold text-slate-700 dark:text-white tracking-wide leading-none">
                 Hello, {(profile?.fullName || profile?.name || "Resident").split(" ")[0]}!👋
               </h1>
-              <div className={`flex items-center gap-1.5 mt-1 text-[10px] font-semibold capitalize tracking-wider backdrop-blur-sm px-2.5 py-0.5 rounded-full border w-fit transition-colors ${isScrolled ? 'text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 border-slate-200 dark:border-slate-600' : 'text-white/90 bg-white/15 border-white/20'}`}>
-                <MapPin className={`w-3 h-3 ${status === 'tracking' ? (isScrolled ? 'animate-pulse text-emerald-500' : 'animate-pulse text-emerald-200') : ''}`} />
+              <div className="flex items-center gap-1.5 mt-1 text-[10px] text-slate-600 dark:text-slate-300 font-semibold capitalize tracking-wider bg-slate-100 dark:bg-slate-700/50 backdrop-blur-sm px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-600 w-fit">
+                <MapPin className={`w-3 h-3 ${status === 'tracking' ? 'animate-pulse text-emerald-500' : ''}`} />
                 {status === 'tracking' ? (liveAddress || "Live GPS") : (status === 'stale' && liveAddress ? ("⏳ " + liveAddress) : (profile?.location?.estate || profile?.estate || "Location not set"))}
               </div>
             </div>
@@ -175,9 +176,9 @@ export default function UserHome() {
             {/* Notifications */}
             <button
               onClick={() => navigate("/notifications")}
-              className={`relative w-11 h-11 shrink-0 rounded-2xl backdrop-blur-sm border flex items-center justify-center shadow-sm transition-all active:scale-95 group ${isScrolled ? 'bg-slate-100 dark:bg-slate-700/50 border-slate-200 dark:border-slate-600 hover:bg-slate-200 dark:hover:bg-slate-600' : 'bg-white/15 border-white/20 hover:bg-white/25'}`}
+              className="relative w-11 h-11 shrink-0 rounded-2xl bg-slate-100 dark:bg-slate-700/50 backdrop-blur-sm border border-slate-200 dark:border-slate-600 flex items-center justify-center shadow-sm hover:bg-slate-200 dark:hover:bg-slate-600 transition-all active:scale-95 group"
             >
-              <Bell className={`w-5 h-5 group-hover:animate-swing ${isScrolled ? 'text-slate-900 dark:text-slate-300' : 'text-white'}`} />
+              <Bell className="w-5 h-5 text-slate-900 dark:text-slate-300 group-hover:animate-swing" />
               {Number(unreadCount) > 0 && (
                 <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center ring-2 ring-white dark:ring-slate-800 shadow-md animate-in zoom-in">
                   {unreadCount}
@@ -188,93 +189,111 @@ export default function UserHome() {
         </div>
       </div>
 
-      {/* ── TOP SECTION WITH BACKGROUND COLOR ── */}
-      <div className="bg-gradient-to-br from-primary via emerald-600 to-emerald-700 text-white relative overflow-hidden rounded-b-[1rem] pb-7 pt-[calc(env(safe-area-inset-top,1.5rem)+6.5rem)] shadow-sm">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-[4.5rem] right-12 text-white/20 -rotate-12"
-          style={{
-            maskImage: 'linear-gradient(to bottom left, rgba(0,0,0,0.9) 10%, transparent 78%)',
-            WebkitMaskImage: 'linear-gradient(to bottom left, rgba(0,0,0,0.9) 10%, transparent 78%)',
-          }}
-        >
-          <Sparkles className="w-20 h-20 stroke-[1.5]" />
-        </div>
+      {/* ── Page Content ── */}
+      <div className="max-w-xl mx-auto px-2.5 pt-[calc(env(safe-area-inset-top,1.5rem)+5.5rem)] pb-5 space-y-6">
 
-        <div className="relative z-10 max-w-xl mx-auto px-5 flex flex-col gap-3">
-          <div className="flex items-center justify-between gap-3">
-            <div onClick={() => navigate("/resident-wallet")} className="cursor-pointer group/bal w-fit">
-              <p className="text-[10px] font-bold text-emerald-100 uppercase tracking-widest mb-1 flex items-center gap-1 group-hover/bal:text-white transition-colors">
-                 Available Balance
-              </p>
-              <div className="flex items-baseline gap-1">
-                <span className="text-xl font-bold text-emerald-100">Ksh</span>
-                <h2 className="text-3xl font-bold text-white tracking-tighter leading-none">
-                  {Number(walletBalance).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                </h2>
+        {/* ── ECO-REWARDS HERO CARD ── */}
+        <div className="relative group overflow-hidden rounded-[24px] bg-gradient-to-br from-primary via-emerald-600 to-emerald-700 border border-emerald-500/50 text-white p-4 shadow-sm">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-2 right-10 text-white/20 -rotate-12"
+            style={{
+              maskImage: 'linear-gradient(to bottom left, rgba(0,0,0,0.9) 10%, transparent 78%)',
+              WebkitMaskImage: 'linear-gradient(to bottom left, rgba(0,0,0,0.9) 10%, transparent 78%)',
+            }}
+          >
+            <Sparkles className="w-20 h-20 stroke-[1.5]" />
+          </div>
+
+          <div className="relative z-10 flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-3">
+              <div onClick={() => navigate("/resident-wallet")} className="cursor-pointer group/bal w-fit">
+                <p className="text-[10px] font-bold text-emerald-100 uppercase tracking-widest mb-1 flex items-center gap-1 group-hover/bal:text-white transition-colors">
+                  Available Balance
+                </p>
+                <div className="flex items-baseline gap-1">
+                  <span className="text-xl font-bold text-emerald-100">Ksh</span>
+                  <h2 className="text-3xl font-bold text-white tracking-tighter leading-none">
+                    {Number(walletBalance).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  </h2>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => navigate("/resident-wallet")}
+                className="bg-amber-400 border border-amber-400 text-emerald-950 px-5 py-3 rounded-2xl text-sm font-bold tracking-wider flex items-center gap-1.5 transition-all active:scale-95 shrink-0"
+              >
+                <Wallet className="w-4 h-4" />
+                Wallet
+              </button>
+            </div>
+
+            <div className="flex items-center gap-1.5 pt-3 border-t border-white/15">
+              <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
+                <span className="text-base font-bold text-white">{metrics.totalPickups}</span>
+                <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Truck className="w-3 h-3 text-emerald-100" /> Pickups</span>
+              </div>
+              <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
+                <span className="text-base font-bold text-white">{metrics.kgRecovered}</span>
+                <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Recycle className="w-3 h-3 text-emerald-100" /> KG Recycled</span>
+              </div>
+              <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
+                <span className="text-base font-bold text-white">{rewardPoints}</span>
+                <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Sparkles className="w-3 h-3 shrink-0 text-emerald-100" /> Green Points</span>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* ── PICKUP & BOOKINGS HORIZONTAL CARDS ── */}
+        <motion.div variants={itemVariants} className="space-y-2 !mt-4">
+          <div className="flex items-center justify-between px-1.5">
+            <h3 className="text-[12px] font-semibold text-slate-600 dark:text-white capitalize tracking-widest">
+              Quick Actions
+            </h3>
+          </div>
+          <div className="grid grid-cols-2 gap-2 px-1.5">
+            <button
+              type="button"
+              onClick={() => navigate("/book-pickup")}
+              className="relative overflow-hidden w-full h-full text-left bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/60 rounded-2xl px-3.5 py-4 shadow-xs hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all active:scale-[0.98] flex items-center justify-between gap-2 group"
+            >
+              <span aria-hidden="true" className="pointer-events-none absolute -top-5 -right-5 w-16 h-16 rounded-full bg-emerald-400/20 blur-md" />
+              <span aria-hidden="true" className="pointer-events-none absolute -bottom-5 -left-5 w-14 h-14 rounded-full bg-lime-400/20 blur-md" />
+              <div className="relative z-10 flex items-center gap-2.5 min-w-0">
+                <div className="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-700 dark:text-emerald-400 group-hover:scale-105 transition-transform">
+                  <CalendarPlus2 className="w-7 h-7 " />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[12.5px] font-bold text-slate-600 dark:text-white leading-snug">Schedule Pickup</p>
+                </div>
+              </div>
+              <ArrowRight className="relative z-10 w-4 h-4 text-emerald-800 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+            </button>
 
             <button
               type="button"
-              onClick={() => navigate("/resident-wallet")}
-              className="bg-amber-400 border border-amber-400 text-emerald-950 px-5 py-3 rounded-2xl text-sm font-bold tracking-wider flex items-center gap-1.5 transition-all active:scale-95 shrink-0"
+              onClick={() => navigate("/my-bookings")}
+              className="relative overflow-hidden w-full h-full text-left bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/60 rounded-2xl px-3.5 py-4 shadow-xs hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all active:scale-[0.98] flex items-center justify-between gap-2 group"
             >
-              <Wallet className="w-4 h-4" />
-              Wallet
+              <span aria-hidden="true" className="pointer-events-none absolute -top-5 -right-5 w-16 h-16 rounded-full bg-emerald-500/25 blur-md" />
+              <span aria-hidden="true" className="pointer-events-none absolute -bottom-5 -left-5 w-14 h-14 rounded-full bg-amber-400/20 blur-md" />
+              <div className="relative z-10 flex items-center gap-2.5 min-w-0">
+                <div className="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-700 dark:text-emerald-400 group-hover:scale-105 transition-transform">
+                  <Package className="w-7 h-7 " />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[12.5px] font-bold text-slate-600 dark:text-white leading-snug">View Bookings</p>
+                </div>
+              </div>
+              <ArrowRight className="relative z-10 w-4 h-4 text-emerald-800 shrink-0 group-hover:translate-x-0.5 transition-transform" />
             </button>
           </div>
-
-          <div className="flex items-center gap-1.5 pt-3 border-t border-white/15">
-            <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
-              <span className="text-base font-bold text-white">{metrics.totalPickups}</span>
-              <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Truck className="w-3 h-3 text-emerald-100" /> Pickups</span>
-            </div>
-            <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
-              <span className="text-base font-bold text-white">{metrics.kgRecovered}</span>
-              <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Recycle className="w-3 h-3 text-emerald-100" /> KG Recycled</span>
-            </div>
-            <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
-              <span className="text-base font-bold text-white">{rewardPoints}</span>
-              <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Sparkles className="w-3 h-3 shrink-0 text-emerald-100" /> Green Points</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ── Page Content ── */}
-      <div className="max-w-xl mx-auto px-2.5 pt-4 pb-5 space-y-6">
-
-
-          {/* ── DISCOVER HORIZONTAL CARD ── */}
-        <motion.div variants={itemVariants} initial="hidden" animate="visible" transition={{ delay: 0.1 }} className="!mt-1"  >
-          <button
-            onClick={() => navigate("/discovery")}
-            className="w-full text-left bg-slate-50 border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all active:scale-[0.99] group relative overflow-hidden"
-          >
-            <div className="flex items-center justify-between gap-3 relative z-10">
-              <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 shrink-0 rounded-2xl bg-emerald-950/10 backdrop-blur-sm shadow-xs border border-emerald-950/10 flex items-center justify-center text-emerald-950 group-hover:scale-105 transition-transform">
-                  <Compass className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-emerald-950 dark:text-emerald-950  tracking-tight leading-snug">
-                    Discover Recycling Hubs
-                  </h3>
-                  <p className="text-[11px] font-medium text-emerald-950/80 mt-0.5 line-clamp-1">
-                    Locate verified collection centers & drop points
-                  </p>
-                </div>
-              </div>
-              <div className="w-8 h-8 shrink-0 rounded-full bg-emerald-950/10 flex items-center justify-center text-emerald-950 group-hover:bg-emerald-950/20 transition-all">
-                <ChevronRight className="w-4 h-4" />
-              </div>
-            </div>
-          </button>
         </motion.div>
-        
+
         {/* ── KLINFLOW BANNERS ── */}
-        <motion.div variants={itemVariants} className="!mt-3" >
+        <motion.div variants={itemVariants} className="!mt-4" >
           <div className="flex overflow-x-auto pb-3 custom-scrollbar gap-2 snap-x snap-mandatory">
             {/* Banner 1 */}
             <div className="shrink-0 w-[96%] snap-start relative bg-gradient-to-r from-[#e7f5ed] to-[#c6eed5] dark:from-emerald-900/50 dark:to-emerald-800/50 rounded-[16px] overflow-hidden shadow-sm border border-emerald-50 dark:border-emerald-700/50 aspect-[3/1]">
@@ -290,8 +309,89 @@ export default function UserHome() {
           </div>
         </motion.div>
 
+    
+         {/* ── COMMUNITY TOOLS ── */}
+        <motion.div variants={itemVariants} >
+          <div className="flex items-center justify-between px-1.5 mb-2">
+            <h3 className="text-[12px] font-semibold text-slate-600 dark:text-white capitalize tracking-widest">Community Tools</h3>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 px-1.5">
+            {/* ── COMMUNITY COLLECTIONS ── */}
+            <button
+              onClick={() => navigate("/community-collections")}
+              className="bg-white dark:bg-slate-800 rounded-xl h-28 shadow-sm hover:shadow-md active:scale-[0.98] transition-all border border-slate-200 dark:border-slate-700 relative overflow-hidden group"
+            >
+              <img src="/vectors/community-collection2.webp" alt="Community Collections" className="absolute inset-0 w-full h-full object-cover object-left" />
+              
+            </button>
+
+            {/* ── MARKET PRICES ── */}
+            <button
+              onClick={() => navigate("/market-pulse")}
+              className="bg-white dark:bg-slate-800 rounded-xl h-28 shadow-sm hover:shadow-md active:scale-[0.98] transition-all border border-slate-200 dark:border-slate-700 relative overflow-hidden group"
+            >
+              <img src="/vectors/prices2.webp" alt="Market Prices" className="absolute inset-0 w-full h-full object-cover object-left scale-110" />
+              <div className="absolute bottom-2 right-2 bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md">
+                Live
+              </div>
+            </button>
+          </div>
+        </motion.div>
+
+         {/* ── DISCOVER HORIZONTAL CARD ── */}
+        <motion.div variants={itemVariants} initial="hidden" animate="visible" transition={{ delay: 0.1 }}className="!mt-4">
+          <button
+            onClick={() => navigate("/discovery")}
+            className="w-full text-left bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/60 rounded-2xl p-5 shadow-xs hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all active:scale-[0.99] group relative overflow-hidden"
+          >
+            {/* Top-right chevron */}
+            <div className="absolute top-2 right-2 z-20 w-7 h-7  flex items-center justify-center text-emerald-700 dark:text-emerald-400 group-hover:bg-emerald-100 dark:group-hover:bg-emerald-900/60 transition-all">
+              <ChevronRight className="w-3.5 h-3.5" />
+            </div>
+
+            {/* Decorative green location pointers & nodes fitted on the right */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-2 w-28 flex items-end justify-end opacity-85"
+            >
+              <svg viewBox="0 0 112 72" className="w-full h-full" preserveAspectRatio="xMidYMid meet" fill="none">
+                <path
+                  d="M14 54 Q 42 32 62 44 T 88 34"
+                  stroke="#10b981"
+                  strokeWidth="1.5"
+                  strokeDasharray="3 3"
+                  strokeOpacity="0.45"
+                />
+                <circle cx="14" cy="54" r="5" fill="#10b981" fillOpacity="0.18" />
+                <circle cx="14" cy="54" r="2.5" fill="#059669" />
+                <circle cx="62" cy="44" r="6" fill="#10b981" fillOpacity="0.18" />
+                <circle cx="62" cy="44" r="3" fill="#10b981" />
+                <circle cx="88" cy="34" r="8" fill="#10b981" fillOpacity="0.16" />
+                <path
+                  d="M88 26a5 5 0 0 0-5 5c0 3.7 5 8.5 5 8.5s5-4.8 5-8.5a5 5 0 0 0-5-5Zm0 6.8a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6Z"
+                  fill="#059669"
+                />
+              </svg>
+            </div>
+
+            <div className="flex items-center gap-3.5 min-w-0 pr-16 relative z-10">
+              <MapPin className="w-8 h-8 shrink-0 text-emerald-600 fill-emerald-600 [&>circle]:fill-white [&>circle]:stroke-white group-hover:scale-105 transition-transform" />
+              <div className="min-w-0">
+                <h3 className="text-sm font-bold text-slate-700 dark:text-white tracking-tight leading-snug">
+                  Nearby Collection Hubs and Agents
+                </h3>
+                <p className="text-[11px] font-medium text-slate-600 dark:text-slate-400 mt-0.5 line-clamp-1">
+                  Find a hub or agent near you
+                </p>
+              </div>
+            </div>
+          </button>
+        </motion.div>
+
+         
         {/* ── CATALOG: E-COMMERCE SCROLL ── */}
-        <motion.div variants={itemVariants} initial="hidden" animate="visible" transition={{ delay: 0.2 }} className="space-y-2 ">
+        <motion.div variants={itemVariants} initial="hidden" animate="visible" transition={{ delay: 0.2 }} className="space-y-2 !mt-4 ">
           <div className="flex items-center justify-between px-1">
             <h3 className="text-[12px] font-semibold text-slate-600 dark:text-white capitalize tracking-widest">What Collectors Buy!</h3>
             {/* <button onClick={() => navigate("/discovery")} className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 capitalize tracking-widest hover:underline flex items-center">
@@ -375,49 +475,12 @@ export default function UserHome() {
           </div>
         </motion.div>
 
-         {/* ── COMMUNITY TOOLS ── */}
-        <motion.div variants={itemVariants} className="!mt-3">
-          <div className="flex items-center justify-between px-1.5 mb-2">
-            <h3 className="text-[12px] font-semibold text-slate-600 dark:text-white capitalize tracking-widest">Community Tools</h3>
-          </div>
-
-          <div className="grid grid-cols-2 gap-2 px-1.5">
-            {/* ── COMMUNITY COLLECTIONS ── */}
-            <button
-              onClick={() => navigate("/community-collections")}
-              className="bg-white dark:bg-slate-800 rounded-xl h-28 shadow-sm hover:shadow-md active:scale-[0.98] transition-all border border-slate-200 dark:border-slate-700 relative overflow-hidden group"
-            >
-              <img src="/vectors/community-collection2.webp" alt="Community Collections" className="absolute inset-0 w-full h-full object-cover object-left" />
-              
-            </button>
-
-            {/* ── MARKET PRICES ── */}
-            <button
-              onClick={() => navigate("/market-pulse")}
-              className="bg-gradient-to-br from-[#085078] to-[#003973] rounded-xl h-28 shadow-sm hover:shadow-md transition-all border border-[#003973] relative overflow-hidden group p-3 flex flex-col justify-end"
-            >
-              <div className="absolute top-3 right-2 bg-white/20 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                Live
-              </div>
-              <div className="flex flex-col items-start gap-2">
-                <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center backdrop-blur-sm shrink-0">
-                  <BarChart3 className="w-6 h-6 text-white" />
-                </div>
-                <div className="text-left">
-                  <h4 className="text-[13px] font-bold text-white leading-tight">Market Prices</h4>
-                  <p className="text-[10px] font-medium text-white/80 mt-0.5">View Live recyclables rates</p>
-                </div>
-              </div>
-              
-            </button>
-          </div>
-        </motion.div>
 
         {/* ── RESIDENT LEADERBOARD CARD ── */}
         <motion.div variants={itemVariants} className=" px-1.5">
           <div
             onClick={() => navigate('/leaderboard')}
-            className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-700  border border-emerald-600 p-5 flex items-center justify-between cursor-pointer hover:brightness-105 transition-all "
+            className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-600 to-primary  border border-emerald-600 p-5 flex items-center justify-between cursor-pointer hover:brightness-105 transition-all "
           >
             <div className="flex items-center gap-2">
               <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-white shrink-0 shadow-sm group-hover:scale-105 transition-transform">
@@ -425,7 +488,7 @@ export default function UserHome() {
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[12px] font-bold text-white leading-tight">
+                  <span className="text-sm font-bold text-white leading-tight">
                     Wall of Fame
                   </span>
                   <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-white/20 text-white tracking-wider uppercase">
