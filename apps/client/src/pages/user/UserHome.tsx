@@ -340,14 +340,14 @@ export default function UserHome() {
         </motion.div>
 
          {/* ── DISCOVER HORIZONTAL CARD ── */}
-        <motion.div variants={itemVariants} initial="hidden" animate="visible" transition={{ delay: 0.1 }}className="!mt-4">
+        <motion.div variants={itemVariants} initial="hidden" animate="visible" transition={{ delay: 0.1 }}className="!mt-5">
           <button
             onClick={() => navigate("/discovery")}
-            className="w-full text-left bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/60 rounded-2xl p-5 shadow-xs hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all active:scale-[0.99] group relative overflow-hidden"
+            className="w-full text-left bg-primary/20 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/60 rounded-2xl p-5 shadow-xs hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all active:scale-[0.99] group relative overflow-hidden"
           >
             {/* Top-right chevron */}
             <div className="absolute top-2 right-2 z-20 w-7 h-7  flex items-center justify-center text-emerald-700 dark:text-emerald-400 group-hover:bg-emerald-100 dark:group-hover:bg-emerald-900/60 transition-all">
-              <ChevronRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5" />
             </div>
 
             {/* Decorative green location pointers & nodes fitted on the right */}
@@ -391,7 +391,7 @@ export default function UserHome() {
 
          
         {/* ── CATALOG: E-COMMERCE SCROLL ── */}
-        <motion.div variants={itemVariants} initial="hidden" animate="visible" transition={{ delay: 0.2 }} className="space-y-2 !mt-4 ">
+        <motion.div variants={itemVariants} initial="hidden" animate="visible" transition={{ delay: 0.2 }} className="space-y-2 ">
           <div className="flex items-center justify-between px-1">
             <h3 className="text-[12px] font-semibold text-slate-600 dark:text-white capitalize tracking-widest">What Collectors Buy!</h3>
             {/* <button onClick={() => navigate("/discovery")} className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 capitalize tracking-widest hover:underline flex items-center">
@@ -477,7 +477,7 @@ export default function UserHome() {
 
 
         {/* ── RESIDENT LEADERBOARD CARD ── */}
-        <motion.div variants={itemVariants} className=" px-1.5">
+        <motion.div variants={itemVariants} className=" px-1.5 !mt-3">
           <div
             onClick={() => navigate('/leaderboard')}
             className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-600 to-primary  border border-emerald-600 p-5 flex items-center justify-between cursor-pointer hover:brightness-105 transition-all "

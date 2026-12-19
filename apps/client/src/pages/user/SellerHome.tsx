@@ -497,7 +497,7 @@ export default function SellerHome() {
                   </div>
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[12.5px] font-bold text-emerald-700 dark:text-white leading-snug">Sell Materials</p>
+                  <p className="text-[12.5px] font-bold text-slate-600 dark:text-white leading-snug">Sell Materials</p>
                 </div>
               </div>
               <ArrowRight className="relative z-10 w-4 h-4 text-emerald-800 dark:text-emerald-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -515,7 +515,7 @@ export default function SellerHome() {
                   <Package className="w-7 h-7 text-emerald-700 dark:text-emerald-400" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[12.5px] font-bold text-emerald-700 dark:text-white leading-snug">View Listings</p>
+                  <p className="text-[12.5px] font-bold text-slate-600 dark:text-white leading-snug">View Listings</p>
                 </div>
               </div>
               <ArrowRight className="relative z-10 w-4 h-4 text-emerald-800 dark:text-emerald-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
