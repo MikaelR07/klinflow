@@ -456,17 +456,26 @@ export default function SellerHome() {
             </div>
 
             <div className="flex items-center gap-1.5 pt-3 border-t border-white/15">
-              <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
-                <span className="text-base font-bold text-white">{totalDeals}</span>
-                <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Handshake className="w-3 h-3 text-emerald-100" /> Active Trades</span>
+              <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl px-2.5 py-2.5 flex items-center gap-2 border border-black/10 min-w-0">
+                <Handshake className="w-5 h-5 text-emerald-100 shrink-0" />
+                <div className="flex flex-col min-w-0">
+                  <span className="text-base font-bold text-white leading-none">{totalDeals}</span>
+                  <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-wider mt-1 truncate">Active Trades</span>
+                </div>
               </div>
-              <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
-                <span className="text-base font-bold text-white">{totalSoldKg}</span>
-                <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Scale className="w-3 h-3 text-emerald-100" /> KG Sold</span>
+              <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl px-2.5 py-2.5 flex items-center gap-2 border border-black/10 min-w-0">
+                <Scale className="w-5 h-5 text-emerald-100 shrink-0" />
+                <div className="flex flex-col min-w-0">
+                  <span className="text-base font-bold text-white leading-none">{totalSoldKg}</span>
+                  <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-wider mt-1 truncate">KG Sold</span>
+                </div>
               </div>
-              <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
-                <span className="text-base font-bold text-white">{gfpBalance.toLocaleString()}</span>
-                <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Sparkles className="w-3 h-3 shrink-0 text-emerald-100" /> Green Points</span>
+              <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl px-2.5 py-2.5 flex items-center gap-2 border border-black/10 min-w-0">
+                <Star className="w-5 h-5 text-emerald-100 shrink-0" />
+                <div className="flex flex-col min-w-0">
+                  <span className="text-base font-bold text-white leading-none">{gfpBalance.toLocaleString()}</span>
+                  <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-wider mt-1 truncate">Green Points</span>
+                </div>
               </div>
             </div>
           </div>
@@ -479,72 +488,71 @@ export default function SellerHome() {
               Quick Actions
             </h3>
           </div>
-          <div className="grid grid-cols-2 gap-2 px-1.5">
+          <div className="grid grid-cols-3 gap-2 px-1.5">
             <button
               type="button"
               onClick={() => navigate('/post-trade')}
-              className="relative overflow-hidden w-full h-full text-left bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/60 rounded-2xl px-3.5 py-4 shadow-xs hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all active:scale-[0.98] flex items-center justify-between gap-2 group"
+              className="relative overflow-hidden w-full h-full text-center bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/60 rounded-2xl px-2.5 py-4 shadow-xs hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all active:scale-[0.98] flex flex-col items-center justify-center gap-2 group"
             >
               <span aria-hidden="true" className="pointer-events-none absolute -top-5 -right-5 w-16 h-16 rounded-full bg-emerald-400/20 blur-md" />
-              <span aria-hidden="true" className="pointer-events-none absolute -bottom-5 -left-5 w-14 h-14 rounded-full bg-lime-400/20 blur-md" />
-              <div className="relative z-10 flex items-center gap-2.5 min-w-0">
-                <div className="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-700 dark:text-emerald-400 group-hover:scale-105 transition-transform">
-                  <div className="relative flex items-center justify-center">
-                    <Tag className="w-7 h-7 text-emerald-700 dark:text-emerald-400" />
-                    <span className="absolute -bottom-1 -right-1.5 w-3.5 h-3.5 rounded-full bg-emerald-700 dark:bg-emerald-400 text-white dark:text-slate-950 flex items-center justify-center ring-2 ring-emerald-50 dark:ring-slate-900">
-                      <Plus className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                  </div>
-                </div>
-                <div className="min-w-0">
-                  <p className="text-[12.5px] font-bold text-slate-600 dark:text-white leading-snug">Sell Materials</p>
+              {/* <span aria-hidden="true" className="pointer-events-none absolute -bottom-5 -left-5 w-14 h-14 rounded-full bg-lime-400/20 blur-md" /> */}
+              <ArrowRight className="absolute top-3 right-3 z-10 w-3.5 h-3.5 text-emerald-800/70 dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform" />
+              <div className="relative z-10 w-11 h-11 shrink-0 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-slate-600 dark:text-slate-300 group-hover:scale-105 transition-transform">
+                <div className="relative flex items-center justify-center">
+                  <Tag className="w-7 h-7 text-slate-600 dark:text-slate-300" />
+                  <span className="absolute -bottom-1 -right-1.5 w-3.5 h-3.5 rounded-full bg-slate-600 dark:bg-slate-300 text-white dark:text-slate-950 flex items-center justify-center ring-2 ring-emerald-50 dark:ring-slate-900">
+                    <Plus className="w-2.5 h-2.5 stroke-[3]" />
+                  </span>
                 </div>
               </div>
-              <ArrowRight className="relative z-10 w-4 h-4 text-emerald-800 dark:text-emerald-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+              <p className="relative z-10 text-[12px] font-bold text-slate-600 dark:text-white leading-snug">Sell Materials</p>
             </button>
 
             <button
               type="button"
               onClick={() => navigate('/inventory')}
-              className="relative overflow-hidden w-full h-full text-left bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/60 rounded-2xl px-3.5 py-4 shadow-xs hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all active:scale-[0.98] flex items-center justify-between gap-2 group"
+              className="relative overflow-hidden w-full h-full text-center bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/60 rounded-2xl px-2.5 py-4 shadow-xs hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all active:scale-[0.98] flex flex-col items-center justify-center gap-2 group"
             >
               <span aria-hidden="true" className="pointer-events-none absolute -top-5 -right-5 w-16 h-16 rounded-full bg-emerald-500/25 blur-md" />
-              <span aria-hidden="true" className="pointer-events-none absolute -bottom-5 -left-5 w-14 h-14 rounded-full bg-amber-400/20 blur-md" />
-              <div className="relative z-10 flex items-center gap-2.5 min-w-0">
-                <div className="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-700 dark:text-emerald-400 group-hover:scale-105 transition-transform">
-                  <Package className="w-7 h-7 text-emerald-700 dark:text-emerald-400" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-[12.5px] font-bold text-slate-600 dark:text-white leading-snug">View Listings</p>
+              {/* <span aria-hidden="true" className="pointer-events-none absolute -bottom-5 -left-5 w-14 h-14 rounded-full bg-amber-400/20 blur-md" /> */}
+              <ArrowRight className="absolute top-3 right-3 z-10 w-3.5 h-3.5 text-emerald-800/70 dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform" />
+              <div className="relative z-10 w-11 h-11 shrink-0 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-slate-600 dark:text-slate-300 group-hover:scale-105 transition-transform">
+                <Package className="w-7 h-7 text-slate-600 dark:text-slate-300" />
+              </div>
+              <p className="relative z-10 text-[12px] font-bold text-slate-600 dark:text-white leading-snug">View Listings</p>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate('/my-trades')}
+              className="relative overflow-hidden w-full h-full text-center bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/60 rounded-2xl px-2.5 py-4 shadow-xs hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all active:scale-[0.98] flex flex-col items-center justify-center gap-2 group"
+            >
+              <span aria-hidden="true" className="pointer-events-none absolute -top-5 -right-5 w-16 h-16 rounded-full bg-emerald-400/20 blur-md" />
+              {/* <span aria-hidden="true" className="pointer-events-none absolute -bottom-5 -left-5 w-14 h-14 rounded-full bg-amber-400/20 blur-md" /> */}
+              <ArrowRight className="absolute top-3 right-3 z-10 w-3.5 h-3.5 text-emerald-800/70 dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform" />
+              <div className="relative z-10 w-11 h-11 shrink-0 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-slate-600 dark:text-slate-300 group-hover:scale-105 transition-transform">
+                {receivedOffers.filter((o: any) => o.status === 'pending').length > 0 && (
+                  <div className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center shadow-sm z-10">
+                    <span className="text-[10px] font-semibold text-white">
+                      {receivedOffers.filter((o: any) => o.status === 'pending').length}
+                    </span>
+                  </div>
+                )}
+                <div className="relative flex items-center justify-center">
+                  <BookText className="w-7 h-7 text-slate-600 dark:text-slate-300" />
+                  <span className="absolute -bottom-1 -right-1.5 w-3.5 h-3.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center">
+                    <CircleDollarSign className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300 stroke-[2.2]" />
+                  </span>
                 </div>
               </div>
-              <ArrowRight className="relative z-10 w-4 h-4 text-emerald-800 dark:text-emerald-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+              <p className="relative z-10 text-[12px] font-bold text-slate-600 dark:text-white leading-snug">View Offers</p>
             </button>
           </div>
         </motion.div>
 
 
-         {/* ── KLINFLOW BANNERS ── */}
-        <motion.div variants={itemVariants} className="!mt-4" >
-          <div className="flex overflow-x-auto pb-3 custom-scrollbar snap-x gap-2 snap-mandatory">
-            {/* Banner 1 */}
-            <div className="shrink-0 w-full snap-start relative bg-gradient-to-r from-[#e7f5ed] to-[#c6eed5] dark:from-emerald-900/50 dark:to-emerald-800/50 rounded-[16px] overflow-hidden shadow-sm border border-slate-50 dark:border-blue-900/50 aspect-[2/0.55]">
-              <img src="/vectors/ecoBanner2.webp" alt="Promo" className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
-            </div>
-
-            {/* Banner 2 */}
-            <div className="shrink-0 w-full snap-start relative rounded-[16px] overflow-hidden shadow-sm border border-slate-50 dark:border-slate-700/50 aspect-[2/0.55] bg-slate-900">
-              <img src="/vectors/ecoBanner.webp" alt="Promo 2" className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
-            </div>
-          </div>
-        </motion.div>
-
-        
-
          {/* ── BUSINESS TOOLS ── */}
-        <div className='!mt-3' >
+        <div className='!mt-4' >
           <div className="flex items-center justify-between px-1.5 mb-2">
             <h3 className="text-[12px] font-semibold text-slate-600 dark:text-white capitalize tracking-widest">Business Tools</h3>
           </div>
@@ -574,6 +582,23 @@ export default function SellerHome() {
             </button>
           </div>
         </div>
+
+         {/* ── KLINFLOW BANNERS ── */}
+        <motion.div variants={itemVariants}  >
+          <div className="flex overflow-x-auto pb-3 custom-scrollbar snap-x gap-2 snap-mandatory">
+            {/* Banner 1 */}
+            <div className="shrink-0 w-full snap-start relative bg-gradient-to-r from-[#e7f5ed] to-[#c6eed5] dark:from-emerald-900/50 dark:to-emerald-800/50 rounded-[16px] overflow-hidden shadow-sm border border-slate-50 dark:border-blue-900/50 aspect-[2/0.55]">
+              <img src="/vectors/ecoBanner2.webp" alt="Promo" className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
+            </div>
+
+            {/* Banner 2 */}
+            <div className="shrink-0 w-full snap-start relative rounded-[16px] overflow-hidden shadow-sm border border-slate-50 dark:border-slate-700/50 aspect-[2/0.55] bg-slate-900">
+              <img src="/vectors/ecoBanner.webp" alt="Promo 2" className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
+            </div>
+          </div>
+        </motion.div>
  
         {/* ── CATALOG: E-COMMERCE SCROLL ── */}
         <motion.div variants={itemVariants} className="space-y-2 ">

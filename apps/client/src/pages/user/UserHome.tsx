@@ -230,17 +230,26 @@ export default function UserHome() {
             </div>
 
             <div className="flex items-center gap-1.5 pt-3 border-t border-white/15">
-              <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
-                <span className="text-base font-bold text-white">{metrics.totalPickups}</span>
-                <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Truck className="w-3 h-3 text-emerald-100" /> Pickups</span>
+              <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl px-2.5 py-2.5 flex items-center gap-2 border border-black/10 min-w-0">
+                <Truck className="w-5 h-5 text-emerald-100 shrink-0" />
+                <div className="flex flex-col min-w-0">
+                  <span className="text-base font-bold text-white leading-none">{metrics.totalPickups}</span>
+                  <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-wider mt-1 truncate">Pickups</span>
+                </div>
               </div>
-              <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
-                <span className="text-base font-bold text-white">{metrics.kgRecovered}</span>
-                <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Recycle className="w-3 h-3 text-emerald-100" /> KG Recycled</span>
+              <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl px-2.5 py-2.5 flex items-center gap-2 border border-black/10 min-w-0">
+                <Recycle className="w-5 h-5 text-emerald-100 shrink-0" />
+                <div className="flex flex-col min-w-0">
+                  <span className="text-base font-bold text-white leading-none">{metrics.kgRecovered}</span>
+                  <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-wider mt-1 truncate">KG Recycled</span>
+                </div>
               </div>
-              <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl p-2.5 flex flex-col items-center justify-center border border-black/10">
-                <span className="text-base font-bold text-white">{rewardPoints}</span>
-                <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-widest mt-0.5 flex items-center gap-1 whitespace-nowrap"><Sparkles className="w-3 h-3 shrink-0 text-emerald-100" /> Green Points</span>
+              <div className="flex-1 bg-black/15 backdrop-blur-md rounded-2xl px-2.5 py-2.5 flex items-center gap-2 border border-black/10 min-w-0">
+                <Sparkles className="w-5 h-5 text-emerald-100 shrink-0" />
+                <div className="flex flex-col min-w-0">
+                  <span className="text-base font-bold text-white leading-none">{rewardPoints}</span>
+                  <span className="text-[9px] font-bold text-emerald-100 capitalize tracking-wider mt-1 truncate">Green Points</span>
+                </div>
               </div>
             </div>
           </div>
@@ -257,37 +266,29 @@ export default function UserHome() {
             <button
               type="button"
               onClick={() => navigate("/book-pickup")}
-              className="relative overflow-hidden w-full h-full text-left bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/60 rounded-2xl px-3.5 py-4 shadow-xs hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all active:scale-[0.98] flex items-center justify-between gap-2 group"
+              className="relative overflow-hidden w-full h-full text-center bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/60 rounded-2xl px-3.5 py-4 shadow-xs hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all active:scale-[0.98] flex flex-col items-center justify-center gap-2 group"
             >
               <span aria-hidden="true" className="pointer-events-none absolute -top-5 -right-5 w-16 h-16 rounded-full bg-emerald-400/20 blur-md" />
               <span aria-hidden="true" className="pointer-events-none absolute -bottom-5 -left-5 w-14 h-14 rounded-full bg-lime-400/20 blur-md" />
-              <div className="relative z-10 flex items-center gap-2.5 min-w-0">
-                <div className="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-700 dark:text-emerald-400 group-hover:scale-105 transition-transform">
-                  <CalendarPlus2 className="w-7 h-7 " />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-[12.5px] font-bold text-slate-600 dark:text-white leading-snug">Schedule Pickup</p>
-                </div>
+              <ArrowRight className="absolute top-3 right-3 z-10 w-3.5 h-3.5 text-emerald-800/70 dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform" />
+              <div className="relative z-10 w-11 h-11 shrink-0 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-slate-600 dark:text-slate-300 group-hover:scale-105 transition-transform">
+                <CalendarPlus2 className="w-7 h-7 text-slate-600 dark:text-slate-300" />
               </div>
-              <ArrowRight className="relative z-10 w-4 h-4 text-emerald-800 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+              <p className="relative z-10 text-[12.5px] font-bold text-slate-600 dark:text-white leading-snug">Schedule Pickup</p>
             </button>
 
             <button
               type="button"
               onClick={() => navigate("/my-bookings")}
-              className="relative overflow-hidden w-full h-full text-left bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/60 rounded-2xl px-3.5 py-4 shadow-xs hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all active:scale-[0.98] flex items-center justify-between gap-2 group"
+              className="relative overflow-hidden w-full h-full text-center bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/60 rounded-2xl px-3.5 py-4 shadow-xs hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all active:scale-[0.98] flex flex-col items-center justify-center gap-2 group"
             >
               <span aria-hidden="true" className="pointer-events-none absolute -top-5 -right-5 w-16 h-16 rounded-full bg-emerald-500/25 blur-md" />
               <span aria-hidden="true" className="pointer-events-none absolute -bottom-5 -left-5 w-14 h-14 rounded-full bg-amber-400/20 blur-md" />
-              <div className="relative z-10 flex items-center gap-2.5 min-w-0">
-                <div className="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-700 dark:text-emerald-400 group-hover:scale-105 transition-transform">
-                  <Package className="w-7 h-7 " />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-[12.5px] font-bold text-slate-600 dark:text-white leading-snug">View Bookings</p>
-                </div>
+              <ArrowRight className="absolute top-3 right-3 z-10 w-3.5 h-3.5 text-emerald-800/70 dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform" />
+              <div className="relative z-10 w-11 h-11 shrink-0 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-slate-600 dark:text-slate-300 group-hover:scale-105 transition-transform">
+                <Package className="w-7 h-7 text-slate-600 dark:text-slate-300" />
               </div>
-              <ArrowRight className="relative z-10 w-4 h-4 text-emerald-800 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+              <p className="relative z-10 text-[12.5px] font-bold text-slate-600 dark:text-white leading-snug">View Bookings</p>
             </button>
           </div>
         </motion.div>
